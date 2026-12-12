@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="panel" x2=".8" y2="1"><stop stop-color="#292043"/><stop offset=".55" stop-color="#19162f"/><stop offset="1" stop-color="#201936"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2=".6"><stop stop-color="#ffda91"/><stop offset=".25" stop-color="#edbc78"/><stop offset=".52" stop-color="#9064a9"/><stop offset=".76" stop-color="#b789b0"/><stop offset="1" stop-color="#ffcd79"/></linearGradient>
+  </defs>
+  <path d="M32 2H468Q477 2 479 10Q481 19 491 21Q498 22 498 31V509Q498 518 490 519Q480 521 478 531Q476 538 468 538H32Q23 538 21 530Q19 521 9 519Q2 518 2 509V31Q2 22 10 21Q20 19 22 9Q24 2 32 2Z" fill="url(#panel)" stroke="url(#edge)" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+</svg>

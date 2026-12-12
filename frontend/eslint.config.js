@@ -8,6 +8,10 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    files: ['src/{pages,widgets,features,domain,services,shared}/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-globals': ['error', 'localStorage', 'sessionStorage', 'fetch'] },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,

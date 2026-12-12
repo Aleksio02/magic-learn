@@ -1,0 +1,117 @@
+.card {
+  margin: auto;
+  width: min(440px, 92vw);
+  max-height: 92dvh;
+  border: 1px solid var(--magic);
+  border-radius: 28px;
+  color: #fff6ec;
+  background: #211a42;
+  box-shadow:
+    0 22px 100px #0f092bd9,
+    inset 0 0 0 6px #16132a;
+}
+.card::backdrop {
+  background: #0c0929a8;
+  backdrop-filter: blur(7px);
+}
+.card article {
+  padding: 18px 7% 28px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    color-mix(in srgb, var(--magic) 22%, transparent),
+    transparent 49%
+  );
+}
+.card .close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border-radius: 50%;
+  border: 1px solid #9071b6;
+  width: 36px;
+  height: 36px;
+  font-size: 24px;
+}
+.scene {
+  position: relative;
+  height: clamp(100px, 23vh, 185px);
+  margin: 0 auto 12px;
+}
+.scene img,
+.scene svg {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+}
+.scene::before {
+  content: '✦　　　　　　　　　✧';
+  color: var(--magic);
+  position: absolute;
+  inset: 26% 10%;
+  border: 1px solid;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  box-shadow: 0 0 18px #ffcf7722;
+}
+.card small {
+  color: var(--magic);
+  font-weight: 600;
+}
+.card h2 {
+  font-size: clamp(22px, 4vw, 28px);
+  margin: 9px 0;
+}
+.card p {
+  color: #e2d9fa;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14px 0;
+  margin: 20px 0;
+  border-block: 1px solid #554574;
+}
+.card dl div + div {
+  border-left: 1px solid #554574;
+}
+.card dt {
+  color: #c3afd9;
+  font-size: 13px;
+}
+.card dd {
+  margin-top: 5px;
+  font-weight: 600;
+  color: #ffda92;
+}
+.card .start,
+.card .lock {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  font-weight: 700;
+}
+.card .start {
+  background: linear-gradient(#ffdc93, #f7ac59);
+  color: #432238;
+  box-shadow: 0 0 22px #ffb05733;
+}
+.card .start:hover {
+  filter: brightness(1.1);
+}
+.card .lock {
+  background: #16122f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] .card[open] {
+    animation: appear 0.32s ease-out;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.93);
+  }
+}

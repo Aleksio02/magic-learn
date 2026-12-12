@@ -1,0 +1,194 @@
+.page {
+  height: 100dvh;
+  overflow: auto;
+  background:
+    linear-gradient(140deg, #17132cd9, #261d4288),
+    url('/map-bg.svg') center/cover;
+  color: #f9edff;
+  font-family: system-ui, sans-serif;
+}
+.shell {
+  max-width: 1220px;
+  margin: auto;
+  padding: clamp(16px, 3vw, 40px);
+}
+.shell header,
+.bar,
+.readout,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.shell header,
+.bar span {
+  color: #ffd697;
+  font-size: 14px;
+}
+.shell h1 {
+  font:
+    600 clamp(32px, 4vw, 54px) / 1.1 Georgia,
+    serif;
+  margin: 20px 0 8px;
+}
+.lead,
+.brief p {
+  line-height: 1.55;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+.screen,
+.brief,
+.editor {
+  border: 1px solid #93759e;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1a172eed;
+}
+.screen {
+  background: radial-gradient(ellipse at 38% 50%, #343752, #211d36 75%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bar,
+.readout {
+  padding: 12px 18px;
+  font-size: 14px;
+  background: #1f1933c9;
+}
+.bar select {
+  font: inherit;
+  background: #382c4b;
+  color: #ffe1a3;
+  border: 1px solid #907a9d;
+  border-radius: 8px;
+  padding: 5px;
+}
+.radar {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  min-height: 180px;
+}
+.radar text {
+  fill: #c9bddc;
+  font: 13px monospace;
+}
+.radar .value,
+.site text {
+  fill: #fff0d9;
+  font-weight: bold;
+}
+.site {
+  cursor: pointer;
+}
+.site:focus-visible rect {
+  stroke: white;
+  stroke-width: 3;
+}
+.readout strong {
+  color: #a7edd8;
+}
+.readout span {
+  color: #ffcf88;
+}
+.brief,
+.editor {
+  padding: clamp(17px, 2vw, 27px);
+}
+.brief {
+  background: linear-gradient(145deg, #deccf7, #beacde);
+  color: #322540;
+}
+.shell h2 {
+  font:
+    600 23px Georgia,
+    serif;
+}
+.brief p,
+.brief details {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.brief summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.shell pre {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.5 Consolas,
+    monospace;
+}
+.editor small {
+  float: right;
+  color: #f1cc94;
+  font: 14px monospace;
+}
+.editor textarea {
+  margin: 12px 0;
+  width: 100%;
+  min-height: 154px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid #665175;
+  background: #141124;
+  color: #ffe3b2;
+  padding: 14px;
+  font:
+    15px/1.5 Consolas,
+    monospace;
+}
+.actions {
+  justify-content: flex-start;
+}
+.actions button {
+  padding: 10px 15px;
+  border: 1px solid #f1c782;
+  border-radius: 12px;
+  background: #f4c985;
+  color: #32233c;
+  font-weight: 700;
+}
+.actions button + button {
+  background: #332943;
+  color: #ffe2ae;
+}
+.actions button:disabled {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: scan 2.8s ease-out infinite;
+  }
+  @keyframes scan {
+    from {
+      transform: scale(0.06);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fox {
+  float: right;
+  width: clamp(64px, 7vw, 100px);
+  margin: 0 0 6px 12px;
+}

@@ -1,0 +1,263 @@
+﻿.page {
+  height: 100dvh;
+  overflow: auto;
+  background:
+    linear-gradient(150deg, #19142eaa, #32235399),
+    url('/map-bg.svg') center/cover;
+  color: #f9edff;
+  font-family: system-ui, sans-serif;
+}
+.shell {
+  max-width: 1180px;
+  margin: auto;
+  padding: clamp(16px, 3vw, 42px);
+}
+.shell header,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shell header {
+  color: #f3ce95;
+  font-size: 14px;
+}
+.shell h1 {
+  font:
+    600 clamp(34px, 4vw, 56px) / 1.08 Georgia,
+    serif;
+  margin: 22px 0 8px;
+}
+.intro,
+.book p {
+  line-height: 1.55;
+}
+.stage,
+.book,
+.editor {
+  border: 1px solid #92749e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.stage {
+  margin: 20px 0 16px;
+  background:
+    linear-gradient(0deg, #241a4233, #19153399),
+    url('/map-bg.svg') center 38% / cover;
+}
+.stage svg {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  min-height: 145px;
+}
+.stage text {
+  fill: #fff0d4;
+  font: 14px monospace;
+  paint-order: stroke;
+  stroke: #291c47;
+  stroke-width: 3px;
+}
+.stage p {
+  background: #211a38ed;
+  color: #ffe1ac;
+  padding: 12px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 120px;
+  overflow: auto;
+}
+.guide,
+.glow,
+.thread {
+  fill: none;
+}
+.guide {
+  stroke: #d9bded88;
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+.glow {
+  stroke: #ffb94e;
+  stroke-width: 8;
+}
+.thread {
+  stroke: #ffdf8a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 0.55s ease-out;
+}
+.traveller {
+  transition: transform 0.65s ease-in-out;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.desk {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 16px;
+}
+.book,
+.editor {
+  padding: clamp(17px, 2.2vw, 28px);
+}
+.book {
+  background: linear-gradient(145deg, #dbc7fa, #bcaae4);
+  color: #32234d;
+}
+.book h2,
+.editor h2 {
+  font:
+    600 23px Georgia,
+    serif;
+  margin-bottom: 12px;
+}
+.book p,
+.book details {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.book summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.book > code {
+  display: inline-block;
+  background: #ffffff55;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.editor {
+  background: #1b172fee;
+}
+.editor h2 span,
+.editor small {
+  color: #f6cb83;
+}
+.editor small {
+  float: right;
+  font: 14px monospace;
+}
+.editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  background: #151225;
+  border: 1px solid #675179;
+  border-radius: 10px;
+  color: #ffe2ae;
+  padding: 14px;
+  font:
+    16px/1.6 Consolas,
+    monospace;
+  resize: vertical;
+}
+.actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.actions button {
+  border: 1px solid #f3c781;
+  padding: 10px 18px;
+  background: #f8cc85;
+  color: #34213b;
+  border-radius: 14px;
+  font-weight: 750;
+}
+.actions button + button {
+  background: #332644;
+  color: #ffdc9e;
+}
+.actions button:disabled {
+  opacity: 0.55;
+}
+.editor pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 14px;
+}
+@media (max-width: 680px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .stage svg {
+    min-height: 130px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread {
+    animation: none;
+  }
+  .traveller {
+    transition: none;
+  }
+}
+.instrument {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  font: 14px system-ui;
+  color: #e8d8ff;
+  background: linear-gradient(90deg, #211b3cdd, #211b3c44);
+}
+.instrument button {
+  border: 1px solid #ac8baa;
+  background: #29203f;
+  color: #ffe4a9;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font: inherit;
+  white-space: nowrap;
+}
+.instrument button[aria-pressed='true'] {
+  background: #e8bd7a;
+  color: #35243a;
+}
+.starTarget {
+  cursor: crosshair;
+  outline: none;
+}
+.starTarget:focus-visible circle,
+.starTarget:hover circle {
+  stroke: #fff2b3;
+  stroke-width: 2;
+}
+.traveller {
+  pointer-events: none;
+}
+.figure {
+  fill: none;
+  stroke: #ffdb91;
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 4px #ffbd5b);
+  animation: draw 1.6s ease-out;
+}
+.grid {
+  animation: atlasReveal 0.45s ease-out;
+}
+@keyframes atlasReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure,
+  .grid {
+    animation: none;
+  }
+}

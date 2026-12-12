@@ -1,75 +1,102 @@
-# React + TypeScript + Vite
+# Magic Learn
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Клиент игрового тренажёра Python для подготовки к заданию №27 ЕГЭ по информатике.
+Стек проекта — React, TypeScript, React Router, CSS Modules и Vite.
 
-Currently, two official plugins are available:
+[README для бэкенда](BACKEND.md) — что реализовано и как запустить проект с сервером или без него.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Локальный запуск
 
-## React Compiler
+Проверено на Node.js 24.21. Для тестов используется встроенная поддержка TypeScript в Node 24.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Перейдите по адресу из вывода Vite. Для гостевого режима выберите «Выбрать курс без аккаунта».
+В демонстрации открыты пять заданий из 25, первые три по умолчанию пройдены.
+Остальные острова показывают описания заданий. У других курсов есть только карточки.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Команда | Назначение |
+|---|---|
+| npm run check | Форматирование в режиме проверки, ESLint, тесты, TypeScript и сборка |
+| npm run format | Применить настройки Prettier к исходникам и тестам |
+| npm test | Проверить границы модулей, доступ, прогресс и правила проверки заданий |
+| npm run preview | Посмотреть готовую сборку после npm run build |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Структура
 
-```
+Приложение поставляется как единый клиент. Экраны загружаются по маршруту, модуль MicroPython загружается при первом запуске кода.
+
+| Папка в src | Ответственность |
+|---|---|
+| app | Точка входа, маршрутизация, глобальные стили и переменные |
+| pages | Сборка экранов и локальные компоненты конкретного экрана |
+| widgets | Самостоятельные крупные блоки, например остров карты и симулятор поисковой смены |
+| features | Пользовательские действия с собственным интерфейсом, например форма авторизации |
+| shared | Общие визуальные элементы без знания о курсах |
+| services | Сценарии приложения, работа с прогрессом, запуск и проверка решений |
+| domain | Данные курса и правила, которые можно проверить без React и браузера |
+| infrastructure | Браузерные хранилища, HTTP и среда исполнения MicroPython |
+
+Экраны не импортируют другие экраны. Страница карты и кабинет используют одни и те же награды из domain/course/awards.ts.
+Обращения к браузерным хранилищам и HTTP сосредоточены в infrastructure.
+Разрешённые зависимости перечислены в tests/architecture.test.mjs. Домен не импортирует React или сервисы.
+
+## Как проходит проверка задания
+
+1. Маршрут /task/:taskId сверяет номер с прогрессом и опубликованными уровнями через domain/course/access.ts.
+2. Для обычных упражнений «Запустить» показывает вывод на примере. «Проверить» передаёт решение в services/submitExercise.ts.
+3. services/practice.ts отмечает день занятия и передаёт выполнение адаптеру infrastructure/python. Запуск использует iframe и Worker. Остановка прерывает выполнение.
+4. domain/course/exercises.ts сопоставляет результаты с ожидаемыми ответами. Для первого уровня services/rescue.ts проверяет все сектора по правилам domain/rescue.
+5. services/progress.ts сохраняет только очередной пройденный уровень. Карта считывает одноразовую отметку награды при открытии.
+
+Уровень 1 использует RescueLevel. BridgeLevel — отдельный прототип без маршрута.
+На карте 6 локаций. Разметка островов и доступность заданий задаются отдельно, чтобы можно было показать будущие локации.
+
+## Как расширять
+
+- Для новой карточки дополните domain/course/catalog.ts и добавьте public/technologies/<id>.svg. До публикации у карточки отсутствуют маршрут и счётчики.
+- Для полноценного курса понадобятся данные локаций, задания, главы, привязка маршрута к курсу и подходящий исполнитель. У прогресса есть отдельные ключи по id. Карта, кабинет, гримуар и практикум пока используют Python.
+- Для нового последовательного упражнения Python проверьте описание в missions.ts, добавьте упражнение в exercises.ts, обновите число опубликованных уровней в access.ts и тесты. Проверьте согласованность названия, примера и ответа.
+- Для нового вида задания отделите правило оценки в domain, запуск и сохранение в services, интерфейс в widgets. Добавьте выбор вида задания в TaskPage.
+- Для новой темы гримуара измените domain/course/chapters.ts. Стабильный id связывает главу с уже сохранёнными отметками.
+- Для новой игровой механики сначала определите проверяемое правило, затем сделайте интерфейс. Не размещайте вычисление награды в нескольких компонентах.
+
+## Сервер и ограничения демонстрации
+
+Адрес сервера авторизации задаётся в .env.local через VITE_API_URL. Секреты в переменные VITE_ помещать нельзя.
+Формы отправляют JSON с полями email и password на POST /auth/login и POST /auth/register относительно этого адреса.
+Запросы используют credentials для сессии на cookie. Успешный ответ открывает /courses.
+Пока нет серверной синхронизации, даже после входа данные профиля и обучения остаются локальными для этого адреса браузера.
+
+Старые ключи map.completed, map.reward, map.motion, guest.*, grimoire.guest.* и practice.* сохранены.
+При недоступности браузерного хранилища используется память текущей вкладки до перезагрузки.
+
+Проверка тестов и выдача наград на клиенте подходят для демонстрации. Для учётных записей сервер должен подтверждать доступ к заданию, результат и изменение прогресса.
+При подключении API согласуйте форматы данных, обработку ошибок, идентификаторы курсов и попыток. Для ProgressRepository с синхронным чтением понадобится либо загружаемый снимок данных, либо асинхронный интерфейс с состояниями загрузки и ошибки. После проверки обновляйте профиль и карту по ответу сервера.
+Для серверного выполнения понадобится отдельный исполнитель с ограничениями ресурсов. Не передавайте эталонные решения и скрытые тесты в клиентскую сборку.
+
+## Лисёнок
+
+В режиме разработки откройте /mascot. Нажатие на выбранную эмоцию повторяет анимацию.
+Для просмотра статичной позы выключите «Анимация». Системная настройка уменьшенного движения имеет приоритет.
+
+- src/shared/ui/Mascot/Mascot.tsx соединяет слои и задаёт поведение при наведении и приветствии.
+- Face.tsx содержит тип MascotState, палитру, уши, глаза и мимику.
+- Body.tsx содержит туловище, хвост, лапу и подвеску.
+- Mascot.module.css содержит ключевые кадры и точки вращения в системе координат SVG.
+- pages/MascotPreview/MascotPreview.tsx задаёт русские названия поз.
+
+Пример подключения в JSX — <Mascot state="thinking" motion={motionEnabled()} />.
+Для замены конкретного движения измените соответствующий @keyframes. Для новой эмоции расширьте MascotState, задайте позу для data-pose и добавьте её в список предпросмотра.
+
+## Атлас знаний
+
+Маршрут /atlas открывается с карты или из профиля. Параметр skill выбирает звезду, например /atlas?skill=loops.
+Содержимое и связи находятся в domain/atlas/skills.ts, правила оценки в domain/atlas/stats.ts, координаты в pages/AtlasPage/Sky.tsx.
+Демо строится в памяти и не меняет реальные показатели. Начальные пройденные уровни не порождают вымышленных попыток.
+
+Фронтенд хранит последние 500 событий гостя для Python по ключу guest.python-ege.atlas.v1. При проверке задач сохраняются фрагменты кода до 2048 символов и отчёта до 500 символов.
+Существующие правила оценки являются прототипом. Навык привязан к заданию или главе, поэтому время связанных навыков нельзя складывать. Система учитывает открытие встроенной подсказки до ухода со страницы. Самостоятельность и факт использования определённой конструкции Python не гарантируются.

@@ -1,0 +1,226 @@
+.page {
+  --gold: #ffd28b;
+  --muted: #c4b8e4;
+  height: 100dvh;
+  overflow: auto;
+  color: #fff3ff;
+  position: relative;
+  isolation: isolate;
+  background: #181435;
+  font-family: system-ui, sans-serif;
+  padding: clamp(20px, 4vw, 58px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: 0.03em;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+  gap: clamp(30px, 6vw, 100px);
+  align-items: center;
+  max-width: 1280px;
+  margin: 24px auto 0;
+  min-height: calc(100dvh - 185px);
+}
+.hero {
+  text-align: center;
+}
+.mascot {
+  display: block;
+  width: min(100%, 560px);
+  margin: 0 auto -6px;
+  filter: drop-shadow(0 10px 24px #120d3666);
+}
+.hero p {
+  font-size: clamp(20px, 2.3vw, 34px);
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+.hero > span {
+  color: var(--muted);
+  font-size: 15px;
+}
+.panel {
+  position: relative;
+  padding: clamp(24px, 4vw, 58px);
+  isolation: isolate;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/auth-frame.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 14px 24px #100a2859);
+  pointer-events: none;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  height: 1px;
+  background: #66518d;
+  flex: 1;
+}
+.panel h1 {
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: #1a1631;
+  border: 1px solid #625089;
+  border-radius: 30px;
+  margin-bottom: 24px;
+}
+.switch a {
+  padding: 10px 6px;
+  text-align: center;
+  border-radius: 24px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.switch a[aria-current] {
+  color: #29203d;
+  background: var(--gold);
+}
+.guest {
+  display: block;
+  width: fit-content;
+  margin: 22px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.guest:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.page :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    gap: 20px;
+  }
+  .hero {
+    display: grid;
+    justify-items: center;
+  }
+  .mascot {
+    width: min(58vw, 240px);
+  }
+  .hero p {
+    margin: 0 0 4px;
+  }
+}
+
+@media (min-width: 801px) {
+  .page {
+    padding: clamp(18px, 2.4vw, 36px) 4vw;
+  }
+  .layout {
+    width: min(91%, 1460px);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: clamp(12px, 2vw, 32px);
+    margin: 0;
+    min-height: calc(100dvh - clamp(80px, 8vw, 126px));
+  }
+  .panel {
+    padding: clamp(28px, 3.2vw, 52px);
+    border-radius: 22px;
+  }
+  .panel h1 {
+    font-size: clamp(26px, 2.6vw, 38px);
+  }
+  .hero {
+    align-self: end;
+    padding-bottom: 2vh;
+  }
+  .mascot {
+    width: min(100%, 66vh);
+  }
+  .hero p {
+    font-size: clamp(19px, 1.75vw, 27px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mascot {
+    animation: levitate 7s ease-in-out infinite;
+  }
+}
+@keyframes levitate {
+  0%,
+  100% {
+    transform: translateY(3px) rotate(-0.45deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.45deg);
+  }
+}
+
+.brand {
+  gap: 10px;
+  width: fit-content;
+}
+.brandSeal {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e8bc78;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 24%, #584268, #211735 76%);
+  box-shadow:
+    inset 0 0 0 3px #241b39,
+    inset 0 0 0 4px #a887595c,
+    0 3px 14px #120d37;
+}
+.brandSeal img {
+  height: 39px;
+  width: auto;
+}
+.wordmark {
+  font:
+    600 clamp(24px, 2.4vw, 34px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  color: #fff3da;
+  text-shadow: 0 2px 6px #19112f;
+}
+.wordmark em {
+  color: #ffd28b;
+  font-weight: 400;
+}
+
+.mascot {
+  position: relative;
+  aspect-ratio: 560/480;
+  background: url('/auth-stage.svg') center/contain no-repeat;
+}
+.fox {
+  position: absolute;
+  width: 55%;
+  left: 21.5%;
+  bottom: 23%;
+  filter: drop-shadow(0 0 15px #ffa06a44);
+}

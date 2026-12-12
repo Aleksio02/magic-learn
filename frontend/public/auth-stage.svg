@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480">
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6f54b9"/><stop offset="1" stop-color="#302460"/></linearGradient>
+    <linearGradient id="fur" x2=".7" y2="1"><stop stop-color="#fff1d9"/><stop offset="1" stop-color="#f8be94"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#9872e9" stop-opacity=".42"/><stop offset="1" stop-color="#9872e9" stop-opacity="0"/></radialGradient>
+    <path id="star" d="M0-15Q3-3 15 0Q3 3 0 15Q-3 3-15 0Q-3-3 0-15Z"/>
+  </defs>
+  <circle cx="276" cy="215" r="217" fill="url(#glow)"/>
+  <g fill="none" stroke="#a986f4" opacity=".3"><circle cx="278" cy="210" r="175"/><circle cx="278" cy="210" r="159"/></g>
+  <path d="M72 311C18 281 96 242 183 219S439 159 480 195C516 227 431 255 360 271" fill="none" stroke="#f4b75f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M123 356L202 328L395 328L462 360L406 413L355 426L325 462L255 433L221 439L171 398Z" fill="url(#stone)"/>
+  <path d="M123 356L227 376L255 433L171 398ZM227 376L309 388L325 462L255 433ZM309 388L462 360L406 413L355 426L325 462Z" fill="#362860"/>
+  <path d="M123 356L202 328L395 328L462 360L309 388L227 376Z" fill="#7860bc"/>
+  <ellipse cx="288" cy="353" rx="119" ry="15" fill="#3c2a75" opacity=".65"/>
+    <style>
+    .wisp { offset-path: path('M76 319 C46 282 193 239 294 218 S493 168 483 207 C478 234 412 257 361 271'); opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .wisp { animation: orbit 6s ease-in-out infinite; }
+      .echo { animation-delay: -.13s; }
+    }
+    @keyframes orbit {
+      0% { offset-distance: 0%; opacity: 0; }
+      16% { opacity: .95; }
+      78% { opacity: .85; }
+      100% { offset-distance: 100%; opacity: 0; }
+    }
+  </style>
+  <g fill="#ffe2a1"><circle class="wisp" r="2"/><path class="wisp echo" d="M0-6Q1-1 6 0Q1 1 0 6Q-1 1-6 0Q-1-1 0-6Z"/></g>
+
+  <path d="M117 293C49 321 74 346 151 347M402 325C500 296 507 275 453 268" fill="none" stroke="#ffca75" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#ffd38b"><use href="#star" transform="translate(162 74) scale(1.1)"/><use href="#star" transform="translate(106 169) scale(.7)"/><use href="#star" transform="translate(451 120) scale(.85)"/><use href="#star" transform="translate(475 296) scale(.7)"/><use href="#star" transform="translate(85 326) scale(.6)"/><use href="#star" transform="translate(403 303) scale(.45)"/></g>
+  <g fill="#b894ef"><circle cx="171" cy="115" r="3"/><circle cx="426" cy="78" r="3"/><circle cx="422" cy="163" r="2"/><circle cx="103" cy="235" r="2"/></g>
+</svg>
+
