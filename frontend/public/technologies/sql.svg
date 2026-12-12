@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gem"><stop stop-color="#9260ed"/><stop offset=".45" stop-color="#e0b0ff"/><stop offset="1" stop-color="#814ad3"/></linearGradient>
+  </defs>
+  <g fill="url(#gem)" stroke="#452675" stroke-width="3">
+    <path d="M12 19v60a38 15 0 0 0 76 0V19Z"/>
+    <path d="M12 39a38 15 0 0 0 76 0M12 59a38 15 0 0 0 76 0"/>
+    <ellipse cx="50" cy="19" rx="38" ry="15" fill="#efd4ff"/>
+  </g>
+  <path fill="#fff5c3" d="m76 40 5 17 15 6-15 5-5 17-6-17-15-5 15-6Z"/>
+</svg>

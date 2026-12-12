@@ -1,0 +1,103 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.sky > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.86);
+}
+.front,
+.mist {
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mist {
+    animation: mist 24s ease-in-out infinite alternate;
+  }
+  .front {
+    animation: front 16s ease-in-out -5s infinite alternate;
+  }
+  .light {
+    animation: shimmer 4s ease-in-out infinite alternate;
+  }
+  .star {
+    animation: twinkle 5.5s ease-in-out infinite;
+  }
+}
+@keyframes mist {
+  from {
+    transform: translateX(-11px) scale(1.02);
+  }
+  to {
+    transform: translateX(14px) scale(1.045);
+  }
+}
+@keyframes front {
+  from {
+    transform: translateX(20px) scale(1.04);
+  }
+  to {
+    transform: translateX(-21px) scale(1.065);
+  }
+}
+@keyframes shimmer {
+  from {
+    opacity: 0.08;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.48);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sky > svg {
+    width: 148%;
+    margin-left: -44%;
+  }
+}
+.mote {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  color: var(--magic);
+  background: currentColor;
+  box-shadow: 0 0 9px 2px currentColor;
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='true'] .landscape {
+    transition: opacity 850ms ease-in-out;
+  }
+  .mote {
+    animation: drift linear infinite;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.88;
+    translate: 18px -50px;
+  }
+  100% {
+    translate: -12px -155px;
+  }
+}

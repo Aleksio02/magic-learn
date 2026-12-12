@@ -1,0 +1,232 @@
+.page {
+  height: 100dvh;
+  overflow: auto;
+  background:
+    linear-gradient(145deg, #1915319c, #31254d50),
+    url('/map-bg.svg') center/cover;
+  color: #f5edff;
+  font-family: system-ui, sans-serif;
+  padding: clamp(16px, 3vw, 48px);
+}
+.header,
+.workspace {
+  max-width: 1550px;
+  margin: auto;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(18px, 4vh, 42px);
+}
+.header a,
+.header span {
+  padding: 10px 16px;
+  border: 1px solid #735b91;
+  border-radius: 14px;
+  background: #201a35;
+  color: #fed493;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.92fr) minmax(320px, 2fr) minmax(140px, 0.52fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.lesson,
+.editor,
+.console {
+  border-radius: 20px;
+  border: 1px solid #78628e;
+  box-shadow: 0 12px 30px #130e262e;
+  overflow: hidden;
+}
+.lesson {
+  padding: clamp(18px, 2vw, 34px);
+  background: linear-gradient(145deg, #e1ccff, #bfadea);
+  color: #32234e;
+}
+.book {
+  display: grid;
+  place-items: center;
+  background: #44325e;
+  color: #ffe0a2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+.lesson h1 {
+  font:
+    600 clamp(24px, 2.4vw, 39px) / 1.12 Georgia,
+    serif;
+  margin: 16px 0;
+}
+.lesson p {
+  line-height: 1.55;
+  margin: 10px 0;
+}
+.lesson h2,
+.console h2 {
+  font-size: 16px;
+}
+.lesson h2 {
+  margin-top: 24px;
+}
+.lesson code {
+  display: block;
+  margin: 8px 0;
+  background: #ffffff42;
+  padding: 9px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.lesson details {
+  margin-top: 22px;
+  padding: 12px;
+  background: #9978c93b;
+  border-radius: 12px;
+}
+.lesson summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.editor,
+.console {
+  background: #19162eef;
+}
+.editor {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(330px, 51vh, 600px);
+}
+.tab,
+.console h2 {
+  padding: 14px 20px;
+  border-bottom: 1px solid #59466d;
+  color: #ede2ff;
+}
+.tab {
+  font: 600 16px monospace;
+  background: #251f3d;
+}
+.tab span,
+.console h2 span {
+  color: #ffd18a;
+}
+.source {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.source textarea,
+.numbers {
+  font:
+    16px/1.7 Consolas,
+    monospace;
+  padding-top: 18px;
+}
+.numbers {
+  width: 44px;
+  text-align: right;
+  padding-right: 10px;
+  color: #a598bb;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid #423452;
+}
+.numbers > div {
+  position: absolute;
+  right: 10px;
+}
+.source textarea {
+  min-width: 0;
+  flex: 1;
+  resize: none;
+  background: transparent;
+  color: #ffe0a3;
+  border: 0;
+  padding-inline: 14px;
+  tab-size: 4;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 26px;
+}
+.actions button {
+  font: 700 15px system-ui;
+  color: #38223b;
+  background: linear-gradient(125deg, #ffe1a0, #f4b65b);
+  border: 1px solid #ffdc93;
+  border-radius: 15px;
+  padding: 14px 8px;
+  box-shadow: 0 3px 15px #f4ba632d;
+}
+.actions button + button {
+  color: #ffe0a7;
+  background: #27203f;
+}
+.actions button:disabled {
+  opacity: 0.55;
+}
+.console {
+  grid-column: 2/4;
+  min-height: 150px;
+}
+.console pre {
+  padding: 16px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d9cbe8;
+  font:
+    15px/1.5 Consolas,
+    monospace;
+  max-height: 250px;
+  overflow: auto;
+}
+.page :focus-visible {
+  outline: 2px solid #f5bb68;
+  outline-offset: -2px;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(180px, 0.85fr) minmax(280px, 1.8fr);
+  }
+  .actions {
+    grid-column: 2;
+    flex-direction: row;
+    padding: 0;
+  }
+  .actions button {
+    flex: 1;
+  }
+  .console {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 600px) {
+  .workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .editor {
+    min-height: 280px;
+  }
+  .header a,
+  .header span {
+    padding: 8px 10px;
+  }
+}
+
+.fox {
+  width: min(90%, 182px);
+  margin: auto auto 0;
+  filter: drop-shadow(0 0 15px #fbb67355);
+}
+@media (max-width: 900px) {
+  .fox {
+    display: none;
+  }
+}

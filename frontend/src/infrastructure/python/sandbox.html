@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob: data:"
+/>
+<script>
+  addEventListener(
+    'message',
+    (event) => {
+      if (event.source !== parent || !event.ports[0]) return
+      const { source, wasm, code, inputs } = event.data
+      const port = event.ports[0]
+      const moduleUrl = URL.createObjectURL(new Blob([source], {type:'text/javascript'}))
+      const bootstrap = `onmessage = async event => {
+        try {
+          await import(${JSON.stringify(moduleUrl)});
+          await self.onmessage(event);
+        } catch (error) { postMessage({error:String(error)}) }
+      }`
+      const script = URL.createObjectURL(
+        new Blob([bootstrap], { type: 'text/javascript' }),
+      )
+      const binary = URL.createObjectURL(
+        new Blob([wasm], { type: 'application/wasm' }),
+      )
+      const worker = new Worker(script)
+      worker.onmessage = ({ data }) => {
+        worker.terminate()
+        port.postMessage(data)
+      }
+      worker.onerror = (event) => {
+        worker.terminate()
+        port.postMessage({ error: event.message || 'Ошибка запуска Python.' })
+      }
+      worker.postMessage({ binary, code, inputs })
+    },
+    { once: true },
+  )
+</script>
+

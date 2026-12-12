@@ -1,0 +1,236 @@
+.pet {
+  display: block;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.figure {
+  transform-origin: 271px 488px;
+}
+.tail {
+  transform-origin: 225px 435px;
+}
+.leftEar,
+.rightEar {
+  transform-origin: 200px 182px;
+}
+.head,
+.tilt {
+  transform-origin: 271px 293px;
+}
+.chest {
+  transform-origin: 271px 415px;
+}
+.jewel {
+  transform-origin: 271px 306px;
+}
+.wave {
+  transform-origin: 222px 371px;
+}
+.blink {
+  transform-origin: 0 6px;
+}
+.gaze {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+}
+.tilt {
+  transform: rotate(var(--lean, 0deg));
+}
+.art[data-pose='thinking'] .tilt {
+  transform: rotate(9deg);
+}
+.art[data-pose='thinking'] .brow {
+  transform: translateY(-6px);
+}
+.art[data-pose='thinking'] .gaze {
+  transform: translate(1px, -5px);
+}
+.art[data-pose='reading'] .gaze {
+  transform: translate(0, 6px);
+}
+.art[data-pose='reading'] .tilt {
+  transform: translateY(6px) rotate(4deg);
+}
+.art[data-pose='happy'] .tilt,
+.art[data-pose='celebration'] .tilt {
+  transform: rotate(7deg);
+}
+.art[data-pose='sleeping'] .tilt {
+  transform: translateY(12px) rotate(-5deg);
+}
+.art[data-pose='sleeping'] :is(.leftEar, .rightEar) {
+  transform: rotate(-20deg);
+}
+.art[data-pose='surprised'] .brow {
+  transform: translateY(-8px);
+}
+.art[data-pose='surprised'] .tilt {
+  transform: translateY(-5px) rotate(-6deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art[data-motion='true'] {
+    .tilt,
+    .gaze,
+    .leftEar,
+    .rightEar {
+      transition: transform 0.28s ease-out;
+    }
+    .head {
+      animation: nod 4.1s ease-in-out infinite;
+    }
+    .chest {
+      animation: breathe 4.1s ease-in-out infinite;
+    }
+    .tail {
+      animation: swish 5.2s ease-in-out infinite;
+    }
+    .jewel {
+      animation: swing 4.1s ease-in-out infinite;
+    }
+    .mark,
+    .stars {
+      animation: shine 3s ease-in-out infinite;
+    }
+    .blink {
+      animation: blink 6.7s ease-in-out infinite;
+    }
+    .wave {
+      animation: wave 0.6s ease-in-out 3;
+    }
+    .question {
+      animation: curious 1.8s ease-in-out infinite;
+    }
+  }
+  .art[data-motion='true']:not([data-pose='sleeping']) .leftEar {
+    animation: twitch 6.8s ease-in-out infinite;
+  }
+  .art[data-motion='true']:not([data-pose='sleeping']) .rightEar {
+    animation: twitch 8s ease-in-out -4s infinite;
+  }
+  .art[data-motion='true'][data-pose='celebration'] .figure {
+    animation: hop 0.66s ease-in-out 2;
+  }
+  .art[data-motion='true'][data-pose='reading'] .gaze {
+    animation: read 3s ease-in-out infinite;
+  }
+  .art[data-motion='true'][data-pose='celebration'] .tail {
+    animation-duration: 1s;
+  }
+}
+@keyframes blink {
+  0%,
+  28%,
+  31%,
+  85%,
+  88%,
+  91%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  29.5%,
+  86.5%,
+  92.5% {
+    transform: scaleY(0.065);
+  }
+}
+@keyframes twitch {
+  0%,
+  63%,
+  76%,
+  100% {
+    transform: rotate(0);
+  }
+  67% {
+    transform: rotate(-10deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+  73% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes nod {
+  50% {
+    transform: translateY(-6px) rotate(-1.3deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.022, 1.045);
+  }
+}
+@keyframes swing {
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes swish {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  46% {
+    transform: rotate(13deg);
+  }
+  73% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes shine {
+  50% {
+    filter: drop-shadow(0 0 7px #ffae46) brightness(1.12);
+  }
+}
+@keyframes wave {
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(13deg);
+  }
+}
+@keyframes hop {
+  15% {
+    transform: scale(1.04, 0.94);
+  }
+  45% {
+    transform: translateY(-32px) scale(0.99, 1.018);
+  }
+  80% {
+    transform: scale(1.03, 0.96);
+  }
+}
+@keyframes curious {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes read {
+  0%,
+  100% {
+    transform: translate(-5px, 5px);
+  }
+  80% {
+    transform: translate(5px, 5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art[data-motion='true'] .paw {
+    animation: ponder 2s ease-in-out infinite;
+    transform-origin: 325px 388px;
+  }
+}
+@keyframes ponder {
+  50% {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#83d8ff"/><stop offset="1" stop-color="#2667ac"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffb632"/><stop offset="1" stop-color="#fff199"/></linearGradient>
+    <path id="snake" fill-rule="evenodd" d="M27 24v-9Q27 3 50 3T73 15v20q0 13-13 13H38q-15 0-15 16v9h-7Q3 73 3 50t13-23h35v-3Zm13-10a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/>
+  </defs>
+  <use href="#snake" fill="url(#blue)"/>
+  <use href="#snake" transform="rotate(180 50 50)" fill="url(#gold)"/>
+</svg>

@@ -1,0 +1,286 @@
+.guide {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  background: transparent;
+  color: #fff4ec;
+  overflow: hidden;
+  font: inherit;
+}
+.guide::backdrop {
+  background: transparent;
+}
+:global(body):has(.guide[open]) {
+  overflow: hidden;
+}
+.light {
+  position: fixed;
+  box-sizing: border-box;
+  border: 2px solid #ffd389;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 3000px #08041dba,
+    0 0 26px 4px #ffb74c99,
+    inset 0 0 18px #ffa53947;
+}
+.guide:has(.light[hidden]) {
+  background: radial-gradient(ellipse at center, #24195580, #08051ed9);
+  backdrop-filter: blur(4px);
+}
+.guide button {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: #e3d6fd;
+  cursor: pointer;
+  padding: 7px 0;
+}
+.light button {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+}
+.card {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(455px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border: 1px solid #ffc978;
+  border-radius: 26px;
+  padding: 18px 24px 23px;
+  background:
+    radial-gradient(ellipse at 5% 40%, #55348580, transparent 58%),
+    linear-gradient(145deg, #2c2058, #161333 75%);
+  box-shadow:
+    0 16px 75px #060221b8,
+    inset 0 0 0 5px #1e163b,
+    inset 0 0 0 6px #b29cf53d;
+  scrollbar-width: thin;
+}
+.card header,
+.card footer,
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.card header {
+  font-size: 14px;
+  color: #ffd595;
+  font-weight: 700;
+}
+.card header button,
+.card .example {
+  font-size: 13px;
+  font-weight: 500;
+  color: #cfbee9;
+}
+.card button:hover {
+  color: white;
+  text-decoration: underline;
+}
+.guide :is(button, input, textarea):focus-visible {
+  outline: 2px solid #ffe3a2;
+  outline-offset: 3px;
+}
+.track {
+  margin: 6px 0 18px;
+  background: #584681;
+  height: 3px;
+  border-radius: 2px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #ffcf7e;
+  box-shadow: 0 0 9px #ffb742;
+}
+.fox {
+  width: 24%;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px #ffa45955);
+}
+.message h2 {
+  color: #ffdc9b;
+  line-height: 1.16;
+  font-size: 23px;
+  margin: 0 0 9px;
+  outline: none;
+}
+.message p {
+  color: #f2ecff;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+.card label {
+  display: block;
+  font-size: 14px;
+  margin-top: 18px;
+}
+.card small {
+  color: #beaddf;
+  margin-left: 6px;
+}
+.card input,
+.card textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #7960b3;
+  border-radius: 13px;
+  background: #100d29;
+  color: #fff3dc;
+  font: inherit;
+  font-size: 16px;
+  margin-top: 8px;
+}
+.card textarea {
+  font:
+    15px/1.5 Consolas,
+    monospace;
+  resize: vertical;
+  margin-top: 15px;
+}
+.card output {
+  display: block;
+  color: #ffbbbd;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 100px;
+  overflow: auto;
+}
+.card .example {
+  margin-right: 15px;
+  text-decoration: underline;
+}
+.reward {
+  text-align: center;
+  margin-top: 15px;
+  color: #ffdf8d;
+  text-shadow: 0 0 13px #ffb752;
+}
+.card footer {
+  margin-top: 20px;
+  font-size: 15px;
+}
+.card .gold,
+.card .gold:hover {
+  flex: 1;
+  padding: 13px 10px;
+  border-radius: 15px;
+  color: #2e1a3e;
+  background: linear-gradient(#ffdf9a, #f3ad56);
+  font-weight: 750;
+  box-shadow:
+    inset 0 1px #fff3d4,
+    0 4px 20px #ffb34330;
+  text-decoration: none;
+}
+.card .gold:hover {
+  filter: brightness(1.09);
+}
+.card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide[data-motion='true'] .light {
+    transition: all 0.35s ease;
+    animation: glow 2s infinite alternate;
+  }
+  .guide[data-motion='true'] .track i {
+    transition: width 0.35s;
+  }
+  .guide[data-motion='true'] .message {
+    animation: appear 0.32s ease-out;
+  }
+  .guide[data-motion='true'] .message p {
+    animation: speak 0.65s ease-out;
+  }
+}
+@keyframes glow {
+  to {
+    border-color: #fff5cb;
+    box-shadow:
+      0 0 0 3000px #08041dba,
+      0 0 36px 7px #ffbe52cc,
+      inset 0 0 16px #ffcf6755;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes speak {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 520px), (max-height: 510px) {
+  .card {
+    padding: 12px 17px 17px;
+  }
+  .message {
+    gap: 9px;
+  }
+  .message h2 {
+    font-size: 19px;
+  }
+  .message p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .fox {
+    width: 19%;
+  }
+  .card footer {
+    margin-top: 12px;
+  }
+  .track {
+    margin-bottom: 11px;
+  }
+}
+
+.light[data-pointer]::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 10px);
+  top: -26px;
+  width: 20px;
+  height: 14px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: #ffd287;
+  pointer-events: none;
+}
+.light[data-pointer='bottom']::after {
+  top: auto;
+  bottom: -26px;
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide[data-motion='true'] .light[data-pointer]::after {
+    animation: point 0.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes point {
+  to {
+    transform: translateY(6px);
+  }
+}

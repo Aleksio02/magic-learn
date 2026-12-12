@@ -1,0 +1,52 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 4vh 4vw;
+  height: 100dvh;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 42%, #6d5083aa, #16132ff2 68%),
+    url('/map-night.png') center/cover;
+}
+.page h1 {
+  font:
+    bold 34px Georgia,
+    serif;
+  color: #ffdd97;
+}
+.page code {
+  color: #d4beff;
+}
+.scene {
+  display: grid;
+  place-items: center;
+  flex: 1;
+}
+.friend {
+  width: min(69vw, 48vh, 490px);
+  filter: drop-shadow(0 0 25px #ffc39c44);
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.buttons button {
+  font-size: 15px;
+  color: #ffe9cf;
+  border-radius: 20px;
+  background: #282043;
+  padding: 10px 18px;
+  border: 1px solid #7361a4;
+}
+.buttons button[aria-pressed='true'] {
+  background: #ffd287;
+  color: #271842;
+}
+.page label {
+  color: #deccfe;
+}

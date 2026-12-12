@@ -1,0 +1,27 @@
+:root {
+  /* Основные фоны */
+  --bg-main: #1a153a; /* Самый темный фон (космос) */
+  --bg-panel: #25204d; /* Фон панелей (условие, редактор) */
+  --bg-card: #302a5e; /* Фон карточек, кнопок */
+
+  /* Акценты (золото/желтый) */
+  --accent-gold: #f5c05a;
+  --accent-gold-hover: #ffd27a;
+
+  /* Текст */
+  --text-primary: #ffffff;
+  --text-secondary: #a09bb8; /* Для подписей, неактивного текста */
+
+  /* Статусы */
+  --status-success: #4cd964; /* Зеленая галочка */
+  --status-error: #ff3b30; /* Красный (ошибки) */
+
+  /* Скругления и тени */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-main: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+  /* Шрифты */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
