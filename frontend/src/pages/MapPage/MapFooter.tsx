@@ -1,26 +1,36 @@
 import type { CSSProperties } from 'react'
-import { regions, levelCount } from '../../domain/course/regions'
-import { awards } from '../../domain/course/awards'
+import { regions } from '../../domain/course/regions'
+import type { Dashboard as Learning } from '../../services/contracts/learning'
 import { Icon } from '../../shared/ui/Icon'
 import type { Section } from './mapData'
 import styles from './MapPage.module.css'
 
 interface FooterProps {
+  awards: Learning['awards']
   completed: number
+  total: number
   region: number
   visit: (index: number) => void
   pan: (direction: number) => void
   setSection: (section: Section) => void
 }
-export function MapFooter({ completed, region, visit, pan, setSection }: FooterProps) {
+export function MapFooter({
+  awards,
+  total: levelCount,
+  completed,
+  region,
+  visit,
+  pan,
+  setSection,
+}: FooterProps) {
   const percent = Math.round((completed / levelCount) * 100)
   return (
     <footer className={styles.footer}>
       <button className={styles.awards} onClick={() => setSection('trophy')}>
         <strong>✦ Достижения</strong>
         <span className={styles.badges}>
-          {awards.map(([name, label, limit]) => (
-            <span key={name} data-lit={completed >= limit}>
+          {awards.map(({ id, icon: name, title: label, earned }) => (
+            <span key={id} data-lit={earned}>
               <Icon name={name} />
               {label}
             </span>
@@ -47,6 +57,7 @@ export function MapFooter({ completed, region, visit, pan, setSection }: FooterP
           {regions.map(({ title }, i) => (
             <button
               key={title}
+              data-effect="portal"
               aria-label={title}
               title={title}
               aria-current={region === i}
@@ -60,6 +71,7 @@ export function MapFooter({ completed, region, visit, pan, setSection }: FooterP
           return (
             <button
               key={direction}
+              data-effect="portal"
               className={styles.gate}
               data-side={direction}
               style={{ '--portal-color': next.color } as CSSProperties}

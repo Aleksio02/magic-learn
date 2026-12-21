@@ -1,4 +1,5 @@
-import { local, type KeyValueStore } from '../infrastructure/storage.ts'
+import { local } from './workspace.ts'
+import { type KeyValueStore } from '../infrastructure/storage.ts'
 
 export const sections = ['editor', 'rescue', 'atlas', 'profile', 'book'] as const
 export type Section = (typeof sections)[number]
@@ -21,18 +22,16 @@ export function createTutorials(store: KeyValueStore) {
     store.remove(prefix + 'draft')
     store.remove(prefix + 'skipped')
   }
-  function finish(name: TourName, skip = false) {
+  function finish(name: TourName) {
     store.set(key(name), 'done')
     if (name === 'intro') {
       clearExercise()
-      setHints(!skip)
     }
   }
   function restart() {
     clearExercise()
     for (const name of sections) store.remove(key(name))
     store.remove(key('intro'))
-    setHints(true)
   }
   return {
     step,

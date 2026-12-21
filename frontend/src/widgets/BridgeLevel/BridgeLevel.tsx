@@ -2,7 +2,7 @@ import { AtlasGrid, Constellation } from './Atlas'
 import { coordinates, starPositions as stars } from './starMap'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { executePython } from '../../services/practice'
+import { useClient } from '../../bindings/learning'
 import styles from './BridgeLevel.module.css'
 
 const starter = 'for i in range(2):\n    link(stars[i], stars[i + 1])'
@@ -20,6 +20,7 @@ type Thread = [number, number]
 type Phase = 'ready' | 'loading' | 'auto' | 'step' | 'done'
 
 export function BridgeLevel() {
+  const client = useClient()
   const [atlas, setAtlas] = useState(false)
   const [selected, setSelected] = useState(0)
   const [code, setCode] = useState(starter)
@@ -57,9 +58,9 @@ export function BridgeLevel() {
     setFeedback('')
     setLog('')
     try {
-      const [text] = await executePython(
+      const text = await client.preview(
         setup + '\n' + code + '\nimport json\nprint("\\nBRIDGE:"+json.dumps(_bridge))',
-        [[]],
+
         request.signal,
       )
       const marker = text.lastIndexOf('BRIDGE:')

@@ -6,7 +6,7 @@ export type CodeRunner = (
   signal: AbortSignal,
 ) => Promise<string[]>
 
-// Load the MicroPython runtime only after the learner requests a run.
+// Загружаем интерпретатор по требованию, чтобы не замедлять вход и открытие карты.
 export const executePython: CodeRunner = async (code, inputs, signal) => {
   const runtime = await import('../infrastructure/python/executePython')
   signal.throwIfAborted()

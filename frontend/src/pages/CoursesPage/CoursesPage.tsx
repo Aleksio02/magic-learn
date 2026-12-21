@@ -1,11 +1,27 @@
+import { useClient, useSession } from '../../bindings/learning'
+import { Resource } from '../../features/learning/Resource'
+import type { CourseCard } from '../../services/contracts/learning'
 import { motionEnabled } from '../../services/preferences'
 import type { CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
-import { courseProgress } from '../../services/progress'
-import { courses } from '../../domain/course/catalog'
+import { Link, useNavigate } from 'react-router-dom'
 import styles from './CoursesPage.module.css'
 
 export default function CoursesPage() {
+  return (
+    <Resource load={useClient().courses}>
+      {(courses) => <Catalog courses={courses} />}
+    </Resource>
+  )
+}
+function Catalog({ courses }: { courses: CourseCard[] }) {
+  const session = useSession()
+  const { setDemo } = useClient()
+  const navigate = useNavigate()
+  function toggleDemo() {
+    const demo = session.mode !== 'demo'
+    setDemo(demo)
+    navigate('/map')
+  }
   return (
     <main className={styles.page} data-motion={motionEnabled()}>
       <header className={styles.header}>
@@ -20,19 +36,25 @@ export default function CoursesPage() {
       </header>
       <section className={styles.catalog} aria-labelledby="courses-title">
         <h1 id="courses-title">Выбери свой путь</h1>
+        {!courses.length && <p role="status">Курсы пока недоступны. Загляни позже.</p>}
         <div className={styles.divider} aria-hidden="true">
           ✦
         </div>
         <div className={styles.cards}>
           {courses.map((course) => {
-            const completed = course.destination ? courseProgress(course) : 0
+            const completed = course.completed
             return (
               <article
                 key={course.id}
                 className={styles.card}
                 data-course={course.id}
                 data-open={!!course.destination}
-                style={{ '--accent': course.accent } as CSSProperties}
+                style={
+                  {
+                    '--accent': course.accent,
+                    '--realm': `url('/realms/${course.id}.svg')`,
+                  } as CSSProperties
+                }
               >
                 <div className={styles.art} aria-hidden="true">
                   <span>✦</span>
@@ -44,10 +66,11 @@ export default function CoursesPage() {
                 {course.destination && course.total ? (
                   <>
                     <div className={styles.progress}>
-                      <span>Пройдено уровней</span>
-                      <b>
-                        {completed} / {course.total}
-                      </b>
+                      <span>
+                        {session.mode === 'demo' ? 'Демо · ' : ''}Доступно {course.published}{' '}
+                        из {course.total}
+                      </span>
+                      <b>Пройдено {completed}</b>
                       <progress
                         value={completed}
                         max={course.total}
@@ -55,8 +78,18 @@ export default function CoursesPage() {
                       />
                     </div>
                     <Link data-tour="python" className={styles.start} to={course.destination}>
-                      {completed ? 'Продолжить курс' : 'Начать курс'} <span>→</span>
+                      {completed === course.published
+                        ? 'Повторить задания'
+                        : completed
+                          ? 'Продолжить курс'
+                          : 'Начать курс'}{' '}
+                      <span>→</span>
                     </Link>
+                    <button type="button" className={styles.demoMode} onClick={toggleDemo}>
+                      {session.mode === 'demo'
+                        ? 'Вернуться к своему курсу'
+                        : 'Открыть демо курса'}
+                    </button>
                   </>
                 ) : (
                   <div className={styles.soon}>

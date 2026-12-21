@@ -1,5 +1,6 @@
 // Keep the session usable when browser storage is disabled or full.
 export interface KeyValueStore {
+  temporary?(key: string): boolean
   get(key: string): string | null
   set(key: string, value: string): void
   remove(key: string): void
@@ -25,6 +26,7 @@ export function browserStore(getStorage: () => Storage): KeyValueStore {
         return null
       }
     },
+    temporary: (key) => fallback.has(key),
     set: persist,
     remove: (key) => persist(key, null),
   }

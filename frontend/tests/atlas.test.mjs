@@ -48,9 +48,11 @@ test('Закрепление требует двух разных задач и 
   const work = [event(4, 5), event(3, 1)]
   assert.equal(summarize(loops, work, true, 6 * day).score, 80)
   assert.equal(summarize(loops, work, true, 9 * day).status, statuses.indexOf('Повторить'))
-  const result = summarize(loops, [...work, event(4, 9)], true, 10 * day)
+  const result = summarize(loops, [...work, { ...event(4, 9), recall: true }], true, 10 * day)
   assert.equal(result.score, 100)
-  assert.equal(result.reviewAt, 23 * day)
+  // The earlier exercise is still due even after the second was recalled.
+  assert.equal(result.reviewAt, 4 * day)
+  assert.equal(result.status, statuses.indexOf('Повторить'))
   assert.equal(result.history[0].at, 9 * day)
 })
 test('Демонстрация не меняет статистику гостя', () => {

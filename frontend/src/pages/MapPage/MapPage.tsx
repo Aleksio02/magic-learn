@@ -1,14 +1,16 @@
+import { useClient, useSession } from '../../bindings/learning'
+import { Resource } from '../../features/learning/Resource'
+import type { Dashboard } from '../../services/contracts/learning'
 import { Mascot } from '../../shared/ui/Mascot/Mascot'
 import { motionEnabled, saveMotion } from '../../services/preferences'
-import { playChime } from './playChime'
+import { useMapMusic } from './music/useMapMusic'
+import { themes } from './music/score'
 import { MissionCard } from './MissionCard'
 import { Weather } from './Weather'
 import { IslandPalette } from '../../widgets/LevelNode/IslandPalette'
 import { MapAtmosphere } from './MapAtmosphere'
 import { Link, useNavigate } from 'react-router-dom'
-import { availableLevels, currentLevelFor, canPlay } from '../../domain/course/access'
-import { readProgress, pendingReward, clearReward } from '../../services/progress'
-import { regions, levels, levelCount } from '../../domain/course/regions'
+import { regions, levels } from '../../domain/course/regions'
 import { useState, useRef, useEffect, type CSSProperties } from 'react'
 import { Icon } from '../../shared/ui/Icon'
 import { MapTools } from './MapTools'
@@ -18,46 +20,57 @@ import { IslandTrack } from './IslandTrack'
 import { useMapPan } from './useMapPan'
 import styles from './MapPage.module.css'
 
+function refreshAt(data: Dashboard) {
+  return data.refreshAt
+}
 export default function MapPage() {
+  return (
+    <Resource load={useClient().dashboard} refreshAt={refreshAt}>
+      {(learning) => <MapScene learning={learning} />}
+    </Resource>
+  )
+}
+function MapScene({ learning }: { learning: Dashboard }) {
+  const session = useSession()
   const navigate = useNavigate()
-  const [completed] = useState(readProgress)
-  const currentLevel = currentLevelFor(completed)
-  const [reward] = useState(pendingReward)
+  const client = useClient()
+  const {
+    completed,
+    currentLevel,
+    reward,
+    missions,
+    published: availableLevels,
+    finished,
+  } = learning
+  const review = learning.plan.ready[0]
   const [selected, setSelected] = useState<number | null>(null)
   const [region, setRegion] = useState(levels[currentLevel - 1].region)
-  const audio = useRef<AudioContext | null>(null)
-  const [sound, setSound] = useState(false)
+  const visibleLevels = levels.filter((level) => level.region === region)
+  const { sound, failed, toggle, adjustVolume } = useMapMusic(region)
   const [destination, setDestination] = useState<number | null>(null)
   const page = useRef<HTMLElement>(null)
   const [section, setSection] = useState<Section | null>(null)
   const [motion, setMotion] = useState(() => motionEnabled())
   const { viewport, recenter } = useMapPan(currentLevel, reward, motion)
   useEffect(() => {
-    clearReward()
-    return () => {
-      void audio.current?.close()
-    }
-  }, [])
+    client.acknowledgeReward(reward)
+  }, [client, reward])
 
   useEffect(() => {
     if (!destination) return
-    const timer = window.setTimeout(() => navigate('/task/' + destination), 1280)
+    const timer = window.setTimeout(() => navigate(missions[destination].path), 1280)
     return () => window.clearTimeout(timer)
-  }, [destination, navigate])
-
-  useEffect(() => {
-    if (sound && audio.current) playChime(audio.current, region)
-  }, [sound, region])
+  }, [destination, navigate, missions])
 
   const animate = motion && !matchMedia('(prefers-reduced-motion: reduce)').matches
 
   function enter(level: number) {
     setSelected(null)
-    if (destination || !canPlay(level, completed)) return
-    if (!animate) return navigate('/task/' + level)
+    if (destination || !missions[level]?.playable) return
+    if (!animate) return navigate(missions[level].path)
     const island = viewport.current?.querySelector('[data-level="' + level + '"]')
     const fox = page.current?.querySelector('[data-mascot]')?.getBoundingClientRect()
-    if (!island || !fox || !page.current) return navigate('/task/' + level)
+    if (!island || !fox || !page.current) return navigate(missions[level].path)
     island.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
     const { x, y } = island.getBoundingClientRect()
     const frame = viewport.current!.getBoundingClientRect()
@@ -68,7 +81,6 @@ export default function MapPage() {
     style.setProperty('--jump-x', x - fox.x - fox.width / 2 + 'px')
     style.setProperty('--jump-y', y - fox.y - fox.height / 2 + 'px')
     setDestination(level)
-    if (sound && audio.current) playChime(audio.current, region)
   }
 
   function updateRegion() {
@@ -153,40 +165,63 @@ export default function MapPage() {
         <header className={styles.header}>
           <div className={styles.guide}>
             <Mascot
+              interactive
               className={styles.fox}
               motion={motion}
               state={destination ? 'happy' : selected ? 'thinking' : 'idle'}
             />
             <button
               onClick={() => {
+                if (review) {
+                  setSection('chart')
+                  return
+                }
                 recenter()
                 setSelected(currentLevel)
               }}
             >
-              {completed === availableLevels ? 'Повторить задание?' : 'Продолжим путь?'}
-              <strong>Уровень {currentLevel} →</strong>
+              {session.mode === 'demo' ? 'Демо · ' : ''}
+              {review
+                ? 'Время практики'
+                : finished
+                  ? 'Пройдено ' + availableLevels + ' из ' + availableLevels
+                  : 'Продолжим путь?'}
+              <strong>
+                {review ? 'Повторить' : finished ? 'Повторить' : 'Уровень'}{' '}
+                {review?.level ?? currentLevel} →
+              </strong>
             </button>
           </div>
           <button
+            data-map-music=""
+            disabled={!window.AudioContext}
             className={styles.sound}
-            aria-label="Звуки карты"
+            aria-label="Музыка карты"
+            title={
+              failed
+                ? 'Не удалось включить музыку. Повторить'
+                : (sound ? 'Выключить' : 'Включить') + ' музыку · ' + themes[region].title
+            }
             aria-pressed={sound}
-            onClick={() => {
-              audio.current ??= new AudioContext()
-              void audio.current.resume()
-              setSound(!sound)
-            }}
+            onClick={toggle}
           >
             ♫
           </button>
           <button
             className={styles.fire}
-            aria-label="Прогресс на карте"
+            title="Прогресс в этой локации"
+            aria-label={
+              'Пройдено в локации ' +
+              visibleLevels.filter((l) => missions[l.id].status === 'completed').length +
+              ' из ' +
+              visibleLevels.length +
+              '. Открыть статистику'
+            }
             onClick={() => setSection('chart')}
           >
             <Icon name="fire" />
-            {Array.from({ length: 7 }, (_, index) => (
-              <i key={index} data-lit={index < completed} />
+            {visibleLevels.map((level) => (
+              <i key={level.id} data-lit={missions[level.id].status === 'completed'} />
             ))}
           </button>
           <button
@@ -207,13 +242,16 @@ export default function MapPage() {
           aria-label="Карта островов"
         >
           <IslandTrack
-            completed={completed}
+            missions={missions}
+            currentLevel={currentLevel}
             reward={reward}
             destination={destination}
             onSelect={setSelected}
           />
         </div>
         <MapFooter
+          total={learning.total}
+          awards={learning.awards}
           completed={completed}
           region={region}
           visit={visit}
@@ -224,7 +262,7 @@ export default function MapPage() {
       {selected && (
         <MissionCard
           level={selected}
-          completed={completed}
+          mission={missions[selected]}
           close={() => setSelected(null)}
           start={() => enter(selected)}
         />
@@ -242,10 +280,11 @@ export default function MapPage() {
       )}
       {section && (
         <MapTools
+          learning={learning}
           section={section}
-          completed={completed}
-          total={levelCount}
+
           motion={motion}
+          onMusicVolume={adjustVolume}
           close={() => setSection(null)}
           onMotion={(enabled) => {
             setMotion(enabled)

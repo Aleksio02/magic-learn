@@ -9,7 +9,7 @@
   overflow: auto;
   background:
     radial-gradient(ellipse at 50% 42%, #6d5083aa, #16132ff2 68%),
-    url('/map-night.png') center/cover;
+    url('/map-night.webp') center/cover;
 }
 .page h1 {
   font:

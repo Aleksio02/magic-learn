@@ -1,4 +1,4 @@
-import { local } from '../infrastructure/storage.ts'
+import { local } from './workspace.ts'
 function dayKey(date: Date) {
   return ['practice', date.getFullYear(), date.getMonth() + 1, date.getDate()].join('.')
 }

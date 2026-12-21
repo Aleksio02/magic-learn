@@ -1,0 +1,308 @@
+.stack {
+  position: fixed;
+  z-index: 1100;
+  top: calc(22px + env(safe-area-inset-top));
+  right: clamp(12px, 2vw, 32px);
+  width: min(448px, calc(100vw - 24px));
+  pointer-events: none;
+}
+.card {
+  --accent: #ffcf74;
+  --aura: #9c572c;
+  --paper: #38255b;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 34px 20px 18px;
+  min-height: 130px;
+  border-radius: 26px 13px 26px 13px;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(
+      ellipse at 0% 40%,
+      color-mix(in srgb, var(--aura) 50%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(112deg, var(--paper), #211942 56%, #322058) padding-box,
+    linear-gradient(125deg, #fff1bc, var(--accent) 25%, #8c66cc 66%, var(--accent)) border-box;
+  box-shadow:
+    0 12px 36px #10092c80,
+    inset 0 0 15px #8c62fe24;
+  color: #fff6e3;
+  pointer-events: auto;
+  animation: arrive 0.53s cubic-bezier(0.2, 0.87, 0.27, 1.22) both;
+}
+.card[data-kind='reward'] {
+  --accent: #a4ecff;
+  --aura: #388abb;
+  --paper: #283c74;
+}
+.card[data-kind='success'] {
+  --accent: #9bf4ce;
+  --aura: #387e88;
+  --paper: #243866;
+}
+.card[data-kind='error'] {
+  --accent: #ffb4be;
+  --aura: #a44670;
+  --paper: #522858;
+}
+.card[data-leaving='true'] {
+  animation: leave 0.22s ease-in both;
+}
+.card:before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 21px 9px 21px 9px;
+  pointer-events: none;
+}
+.message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.message strong {
+  display: block;
+  font:
+    bold 24px/1.1 Georgia,
+    serif;
+  margin: 6px 0;
+}
+.message p {
+  font-size: 13px;
+  color: #e4dcff;
+}
+.lumi {
+  width: 72px;
+  flex-shrink: 0;
+  animation: greet 0.65s 0.15s both;
+  filter: drop-shadow(0 0 10px #ffbf8854);
+}
+.emblem {
+  width: 66px;
+  aspect-ratio: 1;
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  animation: reveal 0.7s 0.08s both;
+  color: var(--accent);
+}
+.emblem:before,
+.emblem:after,
+.seal {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.emblem:before {
+  inset: -1%;
+  border-style: dashed;
+  opacity: 0.65;
+  animation: spin 30s linear infinite;
+}
+.emblem:after {
+  border-radius: 24%;
+  transform: rotate(45deg);
+  inset: 11%;
+  background: #221937;
+  z-index: -1;
+}
+.card[data-kind='achievement'] .emblem:after {
+  inset: 65% 24% -25%;
+  transform: none;
+  border-radius: 0;
+  border: none;
+  z-index: -1;
+  background: linear-gradient(90deg, #d98837, #ffcd69 25%, #b05536 50%, #ffb449 75%, #ffe4a0);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 50% 70%, 0 100%);
+}
+.seal {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, var(--paper), #21132e);
+  box-shadow:
+    0 0 20px var(--aura),
+    inset 0 0 0 3px #241838,
+    inset 0 0 0 4px var(--accent);
+  overflow: hidden;
+}
+.seal svg {
+  filter: drop-shadow(0 0 5px var(--aura));
+}
+.seal:after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(120deg, transparent 40%, #fff9 50%, transparent 60%);
+  animation: shine 3s 0.46s infinite both;
+}
+.glints {
+  position: absolute;
+  left: 51px;
+  top: 50%;
+  pointer-events: none;
+}
+.glints i {
+  position: absolute;
+  width: 10px;
+  height: 13px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 63% 38%, 100% 50%, 63% 62%, 50% 100%, 37% 62%, 0 50%, 37% 38%);
+  rotate: calc(var(--i) * 36deg);
+  opacity: 0;
+  animation: burst 1.65s calc(0.28s + var(--i) * 0.048s) ease-out both;
+}
+.close {
+  position: absolute;
+  right: 4px;
+  top: 5px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #dfd3ff;
+  font-size: 21px;
+}
+.close:hover {
+  background: #ffffff18;
+  color: white;
+}
+.timer {
+  position: absolute;
+  bottom: 5px;
+  left: 8%;
+  width: 84%;
+  height: 2px;
+  box-shadow: 0 0 7px var(--accent);
+  background: var(--accent);
+  transform-origin: left;
+  animation: elapsed var(--duration) linear both;
+}
+.card[data-paused='true'] .timer {
+  animation-play-state: paused;
+}
+.count {
+  position: absolute;
+  right: 30px;
+  top: calc(100% + 4px);
+  border: 1px solid #9777cd;
+  background: #291c4f;
+  color: #f6e5ff;
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(-28px) scale(0.91);
+    opacity: 0;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+}
+@keyframes greet {
+  from {
+    transform: translateY(12px) rotate(12deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+}
+@keyframes elapsed {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes burst {
+  from {
+    transform: translateY(-25px) scale(0.35);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-67px) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    transform: scale(0.3) rotate(-45deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.13) rotate(8deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shine {
+  from {
+    transform: translateX(-90%);
+  }
+  40%,
+  to {
+    transform: translateX(90%);
+  }
+}
+@media (max-width: 500px) {
+  .stack {
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+  }
+  .card {
+    gap: 9px;
+    padding: 18px 26px 18px 12px;
+    min-height: 108px;
+  }
+  .emblem {
+    width: 46px;
+  }
+  .glints {
+    left: 34px;
+  }
+  .lumi {
+    width: clamp(40px, 14vw, 62px);
+  }
+  .message strong {
+    font-size: 20px;
+  }
+  .message p {
+    font-size: 12px;
+  }
+  .label {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .close {
+    right: 1px;
+    top: 2px;
+  }
+  .seal svg {
+    width: 22px;
+  }
+}

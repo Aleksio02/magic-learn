@@ -244,3 +244,29 @@
     translate: 0 -7px;
   }
 }
+
+@container (height < 320px) {
+  .wrapper .island,
+  .wrapper[data-landmark] .island {
+    width: min(var(--spacing) * 0.94, 58cqh);
+  }
+  .wrapper .medallion {
+    width: clamp(44px, 22cqh, 60px);
+    font-size: 22px;
+  }
+  .current .medallion {
+    width: clamp(48px, 24cqh, 68px);
+  }
+  .badge {
+    width: 21px;
+    height: 21px;
+    font-size: 14px;
+    bottom: -9px;
+  }
+}
+
+.wrapper[data-nearby='false'],
+.wrapper[data-nearby='false']::before,
+.wrapper[data-nearby='false'] * {
+  animation-play-state: paused;
+}

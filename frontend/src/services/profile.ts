@@ -1,4 +1,4 @@
-import { local } from '../infrastructure/storage.ts'
+import { local } from './workspace.ts'
 
 export const portraits = [
   ['bridge-fox', 'Лисёнок'],

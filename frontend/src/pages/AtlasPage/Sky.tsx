@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { constellations, skills } from '../../domain/atlas/skills'
+import { constellations, type Skill } from '../../domain/atlas/skills'
 import { statuses, type Summary } from '../../domain/atlas/stats'
 import styles from './Atlas.module.css'
 
@@ -34,13 +34,14 @@ const captions = [
 ]
 const colors = ['#8c83ad', '#c9bbff', '#81d7ff', '#c48aff', '#ffce74', '#fff3ad', '#ffa477']
 interface Props {
+  skills: Skill[]
   selected: string
   stats: Summary[]
   matches: string[]
   pick: (id: string) => void
   list: boolean
 }
-export function Sky({ selected, stats, matches, pick, list }: Props) {
+export function Sky({ skills, selected, stats, matches, pick, list }: Props) {
   const [zoom, setZoom] = useState(1)
   const viewport = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; y: number } | null>(null)

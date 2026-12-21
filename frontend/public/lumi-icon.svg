@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Magic Learn</title>
+  <path fill="#342050" d="M0 3Q0 1 3 2L11 7L16 0L21 7L29 2Q32 1 32 3L30 16L32 17L30 26L16 32L2 26L0 17L2 16Z"/>
+  <path fill="#ffba65" d="M2 4Q10 9 16 17Q22 9 30 4L28 17L31 18L16 27L1 18L4 17Z"/>
+  <path fill="#fff4db" d="M1 18Q10 17 16 22Q22 17 31 18L28 23Q21 23 16 28Q11 23 4 23Z"/>
+  <path fill="#301944" d="M6 17Q9 11 13 18Q9 16 6 17M26 17Q23 11 19 18Q23 16 26 17M13 20H19L16 23Z"/>
+  <path fill="#ffde7f" d="M16 0Q17 7 22 8Q17 9 16 15Q15 9 10 8Q15 7 16 0"/>
+</svg>

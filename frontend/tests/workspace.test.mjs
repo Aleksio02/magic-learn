@@ -1,0 +1,71 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { browserStore } from '../src/infrastructure/storage.ts'
+import { createDrafts, drafts, wasAssisted, setAssisted } from '../src/services/drafts.ts'
+import { setDemo, startAccount, leaveAccount } from '../src/services/workspace.ts'
+import { readProgress, completeLevel } from '../src/services/progress.ts'
+import { readActivity, recordActivity } from '../src/services/atlas.ts'
+test('Черновик сохраняет пустую строку, разделяет материалы и версии', () => {
+  const store = browserStore(() => {
+    throw Error('disabled')
+  })
+  const repository = createDrafts(store)
+  const one = repository.open('level', 1, 'start')
+  one.save('')
+  assert.equal(createDrafts(store).open('level', 1, 'start').read(), '')
+  assert.equal(one.temporary(), true)
+  assert.equal(repository.open('chapter', 1, 'other').read(), 'other')
+  assert.equal(repository.open('level', 1, 'next', 'python-ege', 2).read(), 'next')
+  one.save('start')
+  assert.equal(one.saved(), false)
+})
+test('Демо и новые входы не меняют гостевые решения', () => {
+  const work = () => drafts.open('level', 1, 'start')
+  assert.equal(readProgress(), 0)
+  work().save('guest')
+  completeLevel(1)
+  setDemo(true)
+  assert.equal(readProgress(), 3)
+  assert.equal(work().read(), 'start')
+  work().save('demo')
+  completeLevel(4)
+  setDemo(false)
+  assert.equal(readProgress(), 1)
+  assert.equal(work().read(), 'guest')
+  startAccount()
+  assert.equal(readProgress(), 0)
+  work().save('session')
+  startAccount()
+  assert.equal(work().read(), 'start')
+  leaveAccount()
+  assert.equal(work().read(), 'guest')
+  setDemo(true)
+  assert.equal(work().read(), 'demo')
+  assert.equal(readProgress(), 4)
+  setDemo(false)
+})
+test('Старое решение остаётся в статистике после 500 других событий', () => {
+  recordActivity({ kind: 'passed', source: 1, seconds: 82, code: 'hello' })
+  for (let i = 0; i < 501; i++) recordActivity({ kind: 'run', source: 2, seconds: 1 })
+  const history = readActivity()
+  assert.equal(history[0].kind, 'passed')
+  assert.equal(history[0].seconds, 82)
+  assert.equal(history[0].code, undefined)
+  assert.equal(history.length, 502)
+})
+
+test('Подсказка и черновик принадлежат конкретному уровню и режиму', () => {
+  setAssisted(2, true)
+  assert.equal(wasAssisted(2), true)
+  assert.equal(wasAssisted(1), false)
+  setDemo(true)
+  assert.equal(wasAssisted(2), false)
+  setDemo(false)
+  setAssisted(2, false)
+  assert.equal(wasAssisted(2), false)
+  const file = drafts.open('level', 2, 'start')
+  file.save('print(1)')
+  assert.equal(drafts.latest('level'), '2')
+  file.save('start')
+  assert.equal(drafts.latest('level'), null)
+})

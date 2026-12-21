@@ -1,0 +1,24 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+}
+.buttons button {
+  font: inherit;
+  font-size: 14px;
+  color: #fff4db;
+  background: #271b50;
+  border: 1px solid #aa85de;
+  border-radius: 16px;
+  min-height: 44px;
+  padding: 8px 13px;
+}
+.buttons button:hover {
+  border-color: var(--gold-light);
+  background: #493677;
+}
+.buttons ~ a {
+  margin-left: 18px;
+}

@@ -1,17 +1,20 @@
 import { useState, useRef, useLayoutEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { tutorials, type TourName } from '../../services/onboarding'
 import { motionEnabled } from '../../services/preferences'
-import { readProfile, saveProfile } from '../../services/profile'
-import { executePython } from '../../services/practice'
+import { useClient, useSession } from '../../bindings/learning'
+
 import { Mascot } from '../../shared/ui/Mascot/Mascot'
 import { tours, tourFor, introPath } from './steps'
 import { useSpotlight, findTarget } from './useSpotlight'
 import styles from './Guide.module.css'
 
 export function Guide({ path }: { path: string }) {
+  const session = useSession()
   const [closed, setClosed] = useState(false)
-  if (closed) return null
+  const { search } = useLocation()
+  if (path === '/atlas' && new URLSearchParams(search).get('skill')) return null
+  if (closed || session.mode === 'demo') return null
   const name = tourFor(path)
   if (!name) return null
   const saved = tutorials.step(name)
@@ -39,7 +42,8 @@ function Tour({
   const navigate = useNavigate()
   const steps = tours[name]
   const [index, setIndex] = useState(initial)
-  const [profile] = useState(readProfile)
+  const profile = useSession().identity
+  const client = useClient()
   const [nickname, setNickname] = useState(profile.name === 'Юный маг' ? '' : profile.name)
   const [code, setCode] = useState(tutorials.draft)
   const [busy, setBusy] = useState(false)
@@ -69,7 +73,7 @@ function Tour({
 
   function finish(skip: boolean) {
     job.current?.abort()
-    tutorials.finish(name, skip)
+    tutorials.finish(name)
     dialog.current?.close()
     dismiss()
     if (!skip && step.id === 'island') findTarget('island')?.click()
@@ -87,7 +91,23 @@ function Tour({
   }
   async function advance() {
     if (busy) return
-    if (hello && nickname.trim()) saveProfile(nickname, profile.portrait)
+    if (hello && nickname.trim()) {
+      const controller = new AbortController()
+      job.current = controller
+      setBusy(true)
+      try {
+        await client.saveIdentity(
+          { name: nickname, portrait: profile.portrait },
+          controller.signal,
+        )
+        if (controller.signal.aborted) return
+      } catch {
+        if (!controller.signal.aborted) setError('Не удалось сохранить имя. Попробуй ещё раз.')
+        return
+      } finally {
+        setBusy(false)
+      }
+    }
     if (spell) {
       tutorials.saveDraft(code)
       const controller = new AbortController()
@@ -95,9 +115,9 @@ function Tour({
       setBusy(true)
       setError('')
       try {
-        const [output] = await executePython(code, [[]], controller.signal)
+        const { output, passed } = await client.introduction(code, controller.signal)
         if (controller.signal.aborted) return
-        if (output.trim() !== 'Привет, Magic Learn!') {
+        if (!passed) {
           setError(
             'Вывод: ' +
               (output.trim() || 'пусто') +
@@ -105,7 +125,6 @@ function Tour({
           )
           return
         }
-        tutorials.earnSpark()
       } catch (e) {
         if (!controller.signal.aborted)
           setError(

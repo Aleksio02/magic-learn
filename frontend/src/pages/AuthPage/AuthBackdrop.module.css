@@ -4,113 +4,166 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse at 17% 44%, #ffb9cf8c, transparent 36%),
+    radial-gradient(ellipse at 90% 49%, #f89dca6b, transparent 36%),
+    linear-gradient(180deg, #20194e, #523381 23%, #ae5fac 47%, #f2a4c6 68%, #7047ae);
 }
-.scene {
+.palace {
+  position: absolute;
+  width: min(38vw, 48vh);
+  left: 14%;
+  top: 43%;
+  transform: translate(-50%, -88%);
+  mask-image: linear-gradient(black 74%, transparent 99%);
+  filter: drop-shadow(0 0 34px #ff96bf6e);
+}
+.banks {
   width: 100%;
-  height: 100%;
-  display: block;
+  height: 66%;
+  position: absolute;
+  bottom: -1px;
 }
-.glint {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: glimmer 5.7s ease-in-out infinite;
+.star,
+.petal {
+  position: absolute;
+  background: #fff2b7;
+  aspect-ratio: 1;
 }
-.haze {
-  animation: breathe 14s ease-in-out infinite alternate;
+.star {
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 36%);
 }
-.mote {
-  opacity: 0;
-  animation: rise 12s ease-in-out infinite;
+.petal {
+  width: 3px;
+  border-radius: 50%;
+  box-shadow: 0 0 7px 1px #ffdcad;
 }
-.clouds {
-  animation: drift 16s ease-in-out infinite alternate;
+.petal:nth-child(3n) {
+  width: 9px;
+  aspect-ratio: 2;
+  background: #ffc6dd;
+  border-radius: 100% 0;
+  opacity: 0.65;
 }
-@keyframes glimmer {
-  0%,
-  62%,
-  100% {
-    opacity: 0.04;
-    transform: scale(0.7);
+@media (prefers-reduced-motion: no-preference) {
+  .star,
+  .beacon {
+    animation: pulse 4s ease-in-out infinite alternate;
   }
-  82% {
-    opacity: 0.9;
-    transform: scale(1.22);
+  .petal {
+    animation: drift linear infinite;
+  }
+  .far,
+  .near {
+    animation: billow 19s ease-in-out alternate infinite;
+  }
+  .near {
+    animation-duration: 12s;
+    animation-delay: -8s;
   }
 }
-@keyframes rise {
-  0% {
-    opacity: 0;
-    transform: translate(0, 4px);
+@keyframes pulse {
+  from {
+    opacity: 0.35;
   }
-  34% {
-    opacity: 0.82;
-    transform: translate(-3px, -7px);
-  }
-  72% {
-    opacity: 0.52;
-    transform: translate(4px, -16px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(7px, -24px);
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px #fff4bb);
   }
 }
 @keyframes drift {
-  from {
-    transform: translateX(-6px);
+  0% {
+    opacity: 0;
+    transform: translate(-4vw, -10vh) rotate(0);
   }
-  to {
-    transform: translateX(7px);
+  40% {
+    opacity: 0.8;
   }
-}
-@keyframes breathe {
-  from {
-    opacity: 0.2;
-  }
-  to {
-    opacity: 0.88;
-    transform: translateY(-4px);
+  100% {
+    opacity: 0;
+    transform: translate(8vw, 22vh) rotate(220deg);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scene * {
-    animation: none;
+@keyframes billow {
+  to {
+    transform: translate(28px, 16px);
+  }
+}
+@media (max-width: 800px) {
+  .palace {
+    width: 43vw;
+    top: 24%;
+    left: 17%;
+  }
+  .banks {
+    height: 74%;
   }
 }
 
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 28% 42%, #ffaab240, transparent 35%),
+    radial-gradient(ellipse at 80% 6%, #9781ff69, transparent 40%),
+    linear-gradient(115deg, #23175c30, transparent 50%, #fb72bc4a);
+}
+.garden,
+.bough {
+  position: absolute;
+  overflow: visible;
+}
+.garden {
+  right: 0;
+  top: 0;
+  width: min(22vw, 36vh);
+}
+.bough {
+  left: 0;
+  bottom: 0;
+  width: min(18vw, 31vh);
+}
+@media (max-width: 800px) {
+  .garden {
+    width: min(36vw, 170px);
+    top: 0;
+  }
+  .bough {
+    width: 39vw;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .castle {
-    animation: castleFloat 11s ease-in-out infinite;
-  }
-  .windowLight {
-    animation: lantern 4s ease-in-out infinite alternate;
-  }
-  .eastClouds {
-    animation: bankDrift 19s ease-in-out -5s infinite alternate;
+  .swing {
+    transform-origin: 105px 118px;
+    animation: swing 6s ease-in-out infinite alternate;
   }
 }
-@keyframes castleFloat {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(1px, -4px);
-  }
-}
-@keyframes lantern {
+@keyframes swing {
   from {
-    opacity: 0.14;
+    transform: rotate(-3deg);
   }
   to {
-    opacity: 0.78;
+    transform: rotate(4deg);
   }
 }
-@keyframes bankDrift {
-  from {
-    transform: translate(7px, 3px);
+
+@media (min-width: 801px) {
+  .palace {
+    width: min(39vw, 53vh);
+    top: max(45%, calc(86px + 33vh));
+    left: 13%;
   }
-  to {
-    transform: translate(-8px, -2px);
+}
+@media (max-width: 800px) {
+  .palace {
+    width: min(43vw, 18dvh);
+    top: clamp(138px, 19dvh, 200px);
+    left: 18%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .windows {
+    animation: pulse 3s ease-in-out infinite alternate-reverse;
   }
 }
