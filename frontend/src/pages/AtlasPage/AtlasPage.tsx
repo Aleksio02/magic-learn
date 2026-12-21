@@ -1,38 +1,62 @@
-import { useEffect, useState } from 'react'
+import { useMediaQuery } from '../../shared/ui/useMediaQuery'
+import { useClient, useSession } from '../../bindings/learning'
+import { Resource } from '../../features/learning/Resource'
+import type { AtlasView } from '../../services/contracts/learning'
+import { ResponsivePanel } from '../../shared/ui/ResponsivePanel'
+import { useEffect, useState, useCallback } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { skills } from '../../domain/atlas/skills'
-import { statuses, summarize } from '../../domain/atlas/stats'
-import { chapters } from '../../domain/course/chapters'
-import { canPlay } from '../../domain/course/access'
-import { readProgress } from '../../services/progress'
+import { statuses } from '../../domain/atlas/stats'
 import { motionEnabled } from '../../services/preferences'
-import { readActivity, exampleHistory } from '../../services/atlas'
 import { Sky } from './Sky'
 import { SkillPanel } from './SkillPanel'
 import styles from './Atlas.module.css'
 
 export default function AtlasPage() {
-  const [params, change] = useSearchParams()
-  const [now] = useState(Date.now)
-  const [completed] = useState(readProgress)
-  const [activity] = useState(readActivity)
   const [demo, setDemo] = useState(false)
+  const client = useClient()
+  const load = useCallback((signal: AbortSignal) => client.atlas(demo, signal), [client, demo])
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('')
-  const [list, setList] = useState(false)
-  const selected =
-    params.get('skill') ?? (matchMedia('(min-width:1200px)').matches ? 'loops' : '')
+  const narrow = useMediaQuery('(max-width:650px)')
+  const [listMode, setList] = useState<boolean>()
+  const list = listMode ?? narrow
+  return (
+    <Resource key={String(demo)} load={load}>
+      {(view) => (
+        <Atlas
+          {...{ view, demo, setDemo, search, setSearch, filter, setFilter, list, setList }}
+        />
+      )}
+    </Resource>
+  )
+}
+function Atlas({
+  view,
+  demo,
+  setDemo,
+  search,
+  setSearch,
+  filter,
+  setFilter,
+  list,
+  setList,
+}: {
+  view: AtlasView
+  demo: boolean
+  setDemo: (v: boolean) => void
+  search: string
+  setSearch: (v: string) => void
+  filter: string
+  setFilter: (v: string) => void
+  list: boolean
+  setList: (v: boolean) => void
+}) {
+  const session = useSession()
+  const [params, change] = useSearchParams()
+  const { skills, stats, now, mastered } = view
+  const defaultSkill = useMediaQuery('(min-width:1200px)') ? 'loops' : ''
+  const selected = params.get('skill') ?? defaultSkill
   const index = skills.findIndex((s) => s.id === selected)
-  const events = demo ? exampleHistory(now) : activity
-  const stats = skills.map((skill) => {
-    const chapter = chapters.find((c) => c.id === skill.chapter)!
-    return summarize(
-      skill,
-      events,
-      completed >= chapter.unlockAfter || skill.levels.some((l) => canPlay(l, completed)),
-      now,
-    )
-  })
   const matches = skills
     .filter(
       (skill, i) =>
@@ -47,7 +71,8 @@ export default function AtlasPage() {
   }
   useEffect(() => {
     function escape(event: KeyboardEvent) {
-      if (event.key === 'Escape') change({ skill: '' }, { replace: true })
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]'))
+        change({ skill: '' }, { replace: true })
     }
     window.addEventListener('keydown', escape)
     return () => window.removeEventListener('keydown', escape)
@@ -59,7 +84,8 @@ export default function AtlasPage() {
         <div>
           <h1>Атлас знаний</h1>
           <span>
-            Python · {stats.filter((s) => s.score >= 80).length} из {skills.length} освоено
+            {session.mode === 'demo' ? 'Демо курса' : 'Python'} · {mastered} из {skills.length}{' '}
+            освоено
           </span>
         </div>
         <Link to="/profile">Профиль →</Link>
@@ -102,18 +128,19 @@ export default function AtlasPage() {
               aria-pressed={demo}
               onClick={() => setDemo(!demo)}
             >
-              {demo ? 'Мои данные' : 'Демо'}
+              {demo ? 'К занятиям' : 'Пример'}
             </button>
           </div>
           <p className={styles.note}>
             {demo
               ? 'Пример истории · реальные занятия учитываются отдельно'
-              : activity.length
+              : view.hasActivity
                 ? 'Звёзды связаны с заданиями и главами гримуара.'
-                : 'Выбери звезду. История начнётся с нового занятия. Для примера нажми «Демо».'}
+                : 'Выбери звезду. История начнётся с нового занятия. Нажми «Пример», чтобы посмотреть историю.'}
           </p>
           {matches.length ? (
             <Sky
+              skills={skills}
               list={showList}
               matches={matches}
               selected={selected}
@@ -141,24 +168,19 @@ export default function AtlasPage() {
           </footer>
         </section>
         {index >= 0 && (
-          <>
-            <button
-              aria-label="Вернуться к звёздам"
-              className={styles.shade}
-              onClick={() => pick('')}
-            />
+          <ResponsivePanel label="Карточка навыка" close={() => pick('')}>
             <SkillPanel
               key={selected + demo}
               skill={skills[index]}
               stats={stats[index]}
               now={now}
-              completed={completed}
+              view={view}
               motion={motion}
               demo={demo}
               pick={pick}
               close={() => pick('')}
             />
-          </>
+          </ResponsivePanel>
         )}
       </div>
     </main>

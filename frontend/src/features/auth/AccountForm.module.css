@@ -1,0 +1,176 @@
+.body {
+  animation: appear 0.38s ease-out;
+  text-align: left;
+}
+.body h1:focus {
+  outline: none;
+}
+.body h1 {
+  font-size: clamp(23px, 2.4vw, 36px);
+  margin: 0 auto 12px;
+  text-wrap: balance;
+}
+.note,
+.done p,
+.demo {
+  text-align: center;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: #e3daf8;
+  font-size: 15px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.note b {
+  color: var(--gold);
+}
+.demo {
+  color: #ffdaa0;
+  font-size: 13px;
+  border: 1px solid #ffd28b38;
+  background: #59354c44;
+  padding: 7px 10px;
+  border-radius: 12px;
+}
+.seal {
+  width: clamp(62px, 10dvh, 100px);
+  margin: 0 auto 16px;
+  position: relative;
+  color: var(--gold);
+  background: radial-gradient(circle, #ae68fa5c, #5c3a9d55 62%, transparent 64%);
+}
+.seal svg {
+  display: block;
+  filter: drop-shadow(0 0 7px #ffae5677);
+  animation: float 3s ease-in-out infinite alternate;
+}
+.seal circle {
+  transform-origin: center;
+  animation: rotate 36s linear infinite;
+}
+.seal:before,
+.seal:after {
+  content: '✦';
+  position: absolute;
+  left: -20%;
+  top: 16%;
+  font-size: 19px;
+  color: #ffe0ac;
+  animation: glow 2s infinite alternate;
+}
+.seal:after {
+  left: 109%;
+  top: 55%;
+  animation-delay: -1s;
+}
+.tick {
+  stroke-dasharray: 60;
+  animation: trace 0.7s ease-out both;
+}
+.body .code {
+  font: 700 23px var(--code-font);
+  letter-spacing: 0.42em;
+  padding: 8px 0 8px 0.42em;
+  background-image: none;
+  text-align: center;
+  color: #ffdc94;
+}
+.links,
+.back,
+.done a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.links {
+  gap: 0 18px;
+  margin-top: 8px;
+}
+.links button,
+.back {
+  font: 600 14px var(--font-main);
+  min-height: 38px;
+  color: var(--gold);
+}
+.links button:disabled {
+  color: var(--muted);
+  font-weight: 400;
+}
+.back {
+  color: var(--muted);
+  margin: 10px auto 0;
+  width: fit-content;
+}
+.links button:hover:enabled,
+.back:hover {
+  color: #ffeac6;
+  text-decoration: underline;
+}
+.done {
+  padding: 10px 0;
+}
+.done a {
+  margin-top: 24px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes float {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes glow {
+  to {
+    opacity: 0.35;
+    transform: scale(0.62) rotate(45deg);
+  }
+}
+@media (max-height: 820px), (max-width: 800px) {
+  .seal {
+    width: 52px;
+    margin-bottom: 9px;
+  }
+  .body h1 {
+    font-size: clamp(22px, 3.6dvh, 30px);
+    margin-bottom: 8px;
+  }
+  .note,
+  .demo {
+    margin-bottom: 9px;
+    font-size: 13px;
+  }
+  .back {
+    margin-top: 3px;
+  }
+  .links {
+    margin-top: 4px;
+  }
+  .links button,
+  .back {
+    font-size: 13px;
+    min-height: 34px;
+  }
+}
+@media (max-height: 680px) {
+  .seal {
+    display: none;
+  }
+}

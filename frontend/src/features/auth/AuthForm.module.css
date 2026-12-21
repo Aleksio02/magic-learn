@@ -56,7 +56,7 @@
   min-height: 49px;
   margin-top: 10px;
   border-radius: 28px;
-  background: linear-gradient(115deg, #edb562, #ffda91 47%, #f5bc69);
+  background: var(--action-fill);
   color: #302039;
   font-size: 16px;
   font-weight: 800;
@@ -78,4 +78,51 @@
 .error {
   color: #ffafbd;
   font-size: 14px;
+}
+
+@media (max-height: 670px) {
+  .form fieldset {
+    gap: 7px;
+  }
+  .form label > input {
+    margin-top: 5px;
+  }
+  .form input {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .submit {
+    margin-top: 5px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 370px) {
+  .form input {
+    padding-left: 34px;
+    background-size: 16px;
+    background-position: 10px center;
+  }
+  .password input {
+    padding-right: 44px;
+  }
+  .password button {
+    right: 1px;
+  }
+}
+
+.password {
+  margin-top: 7px;
+}
+.forgot {
+  justify-self: end;
+  color: var(--gold);
+  font-size: 14px;
+  padding-block: 2px;
+}
+.forgot:hover {
+  text-decoration: underline;
+}
+.form input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px #f4bc6a20;
 }

@@ -1,119 +1,80 @@
-import { useId } from 'react'
+import { TwilightGarden } from './TwilightGarden'
+import { MoonCastle } from './MoonCastle'
 import styles from './AuthBackdrop.module.css'
 
-// Positions follow the highlights in the painted sky, in scene coordinates.
-const glints = [
-  [36, 23, 8],
-  [264, 27, 4],
-  [521, 24, 6],
-  [598, 80, 8],
-  [41, 190, 5],
-  [594, 290, 5],
-  [374, 342, 3],
-] as const
+const stars = [
+  [6, 17, 13],
+  [25, 12, 17],
+  [41, 19, 10],
+  [47, 7, 6],
+  [33, 27, 8],
+  [4, 56, 11],
+  [43, 64, 15],
+  [90, 13, 16],
+  [96, 47, 10],
+  [91, 74, 7],
+  [37, 83, 9],
+  [15, 75, 8],
+]
 
 export function AuthBackdrop() {
-  const id = useId()
-  const spark = id + '-star'
-
   return (
     <div className={styles.frame} aria-hidden="true">
+      <MoonCastle />
       <svg
-        className={styles.scene}
-        viewBox="0 0 640 360"
-        preserveAspectRatio="xMidYMid slice"
+        className={styles.banks}
+        viewBox="0 0 1440 600"
+        preserveAspectRatio="none"
         focusable="false"
       >
         <defs>
-          <radialGradient id={id + '-soft-edge'}>
-            <stop offset=".76" stopColor="white" />
-            <stop offset="1" stopColor="black" />
-          </radialGradient>
-          <mask
-            id={id + '-castle-mask'}
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="220"
-            height="250"
-          >
-            <ellipse cx="89" cy="114" rx="117" ry="116" fill={`url(#${id}-soft-edge)`} />
-          </mask>
-          <path id={spark} d="M0-1Q.12-.13 1 0Q.12.13 0 1Q-.12.13-1 0Q-.12-.13 0-1Z" />
-          <radialGradient id={id + '-mist'}>
-            <stop stopColor="#b382ff" stopOpacity=".23" />
-            <stop offset="1" stopColor="#b382ff" stopOpacity="0" />
-          </radialGradient>
+          <linearGradient id="lilac" x2="0" y2="1">
+            <stop stopColor="#df89c7" />
+            <stop offset=".58" stopColor="#9866cb" />
+            <stop offset="1" stopColor="#513e99" />
+          </linearGradient>
+          <linearGradient id="blueMist" x2="0" y2="1">
+            <stop stopColor="#9866cc" />
+            <stop offset="1" stopColor="#38276d" />
+          </linearGradient>
+          <path
+            id="cloudBank"
+            d="M-80 70Q5 15 71 116Q141 93 178 166Q248 137 292 211Q375 168 438 242Q554 199 610 287Q704 229 789 270Q830 194 929 205Q977 128 1060 182Q1085 93 1201 122Q1244 71 1320 90Q1383-10 1520 9V700H-80Z"
+          />
         </defs>
-        <image
-          id={id + '-landscape'}
-          href={import.meta.env.BASE_URL + 'auth-night.png'}
-          width="640"
-          height="360"
-          preserveAspectRatio="none"
+        <use href="#cloudBank" fill="url(#lilac)" className={styles.far} />
+        <g transform="translate(1440 124) scale(-1 1)">
+          <use href="#cloudBank" fill="url(#blueMist)" className={styles.near} />
+        </g>
+        <path
+          d="M0 334Q77 309 110 411Q189 377 252 462Q346 425 400 501Q508 446 619 542Q731 481 803 512Q910 403 995 454Q1112 362 1213 422Q1268 323 1345 358Q1380 288 1440 294V600H0Z"
+          fill="#492d81"
         />
-        <g mask={`url(#${id}-castle-mask)`}>
-          <g className={styles.castle}>
-            <use href={'#' + id + '-landscape'} />
-            <ellipse
-              className={styles.windowLight}
-              cx="88"
-              cy="83"
-              rx="1.1"
-              ry="2.1"
-              fill="#ffdb9a"
-            />
-          </g>
-        </g>
-        <ellipse
-          className={styles.haze}
-          cx="178"
-          cy="271"
-          rx="120"
-          ry="55"
-          fill={`url(#${id}-mist)`}
+        <path
+          d="M0 428Q86 426 137 509Q206 468 270 550Q362 506 452 578Q527 555 606 600H0ZM893 600Q994 534 1088 559Q1174 478 1240 521Q1310 423 1375 457Q1395 407 1440 404V600Z"
+          fill="#2a2058"
         />
-        {glints.map(([x, y, radius], index) => (
-          <g key={x} transform={`translate(${x} ${y}) scale(${radius})`}>
-            <use
-              href={'#' + spark}
-              className={styles.glint}
-              fill="#fff1bc"
-              style={{ animationDelay: `-${index * 1.7}s` }}
-            />
-          </g>
-        ))}
-        <g fill="#ffda94">
-          {[
-            [71, 235],
-            [107, 211],
-            [173, 247],
-            [222, 198],
-            [246, 266],
-            [561, 229],
-            [600, 265],
-          ].map(([x, y], index) => (
-            <circle
-              className={styles.mote}
-              key={x}
-              cx={x}
-              cy={y}
-              r={index % 2 ? 0.75 : 1}
-              style={{ animationDelay: `-${index * 1.9}s` }}
-            />
-          ))}
-        </g>
-        <g fill="#362574">
-          <path
-            className={styles.clouds}
-            d="M-25 345Q-9 323 11 333Q26 311 47 331Q65 325 73 344Q92 333 106 352Q125 344 136 365H-25Z"
-          />
-          <path
-            className={styles.eastClouds}
-            d="M506 366Q520 344 536 355Q544 331 566 342Q577 313 601 329Q621 302 644 321L662 368Z"
-          />
-        </g>
       </svg>
+      <TwilightGarden />
+      {stars.map(([x, y, size], i) => (
+        <i
+          key={x}
+          className={styles.star}
+          style={{ left: x + '%', top: y + '%', width: size, animationDelay: -i * 1.35 + 's' }}
+        />
+      ))}
+      {Array.from({ length: 42 }, (_, i) => (
+        <span
+          key={i}
+          className={styles.petal}
+          style={{
+            left: ((i * 37) % 100) + '%',
+            top: ((i * 23) % 100) + '%',
+            animationDelay: -i * 1.73 + 's',
+            animationDuration: 12 + (i % 9) + 's',
+          }}
+        />
+      ))}
     </div>
   )
 }

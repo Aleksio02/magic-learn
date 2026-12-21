@@ -57,7 +57,7 @@ test('Сохраняются существующие ключи и старто
   const store = browserStore(() => {
     throw Error()
   })
-  const progress = createGuestProgress(store, store)
+  const progress = createGuestProgress(store, store, 3)
   assert.equal(progress.readProgress(), 3)
   store.set('map.completed', '4')
   progress.completeLevel(5)
@@ -103,7 +103,7 @@ test('У разных курсов свои прогресс и награды',
   const store = browserStore(() => {
     throw Error()
   })
-  const python = createGuestProgress(store, store)
+  const python = createGuestProgress(store, store, 3)
   const java = createGuestProgress(store, store, 0, { id: 'java', published: 1 })
   java.completeLevel(1)
   java.completeLevel(2)

@@ -1,23 +1,23 @@
+import type { Mission } from '../../services/contracts/learning'
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { IslandArt } from '../../widgets/LevelNode/LevelNode'
-import { availableLevels, canPlay } from '../../domain/course/access'
 import { levels, regions } from '../../domain/course/regions'
-import { missionFor } from '../../domain/course/missions'
 import styles from './MissionCard.module.css'
 
 interface Props {
   level: number
-  completed: number
+  mission: Mission
   close: () => void
   start: () => void
 }
 
-export function MissionCard({ level, completed, close, start }: Props) {
+export function MissionCard({ level, mission, close, start }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const { image, region } = levels[level - 1]
-  const { title, description, difficulty, crystals } = missionFor(level)
-  const done = level <= completed
-  const playable = canPlay(level, completed)
+  const { title, description, difficulty, crystals } = mission
+  const done = mission.status === 'completed'
+  const playable = mission.playable
 
   useLayoutEffect(() => {
     const dialog = ref.current!
@@ -37,8 +37,15 @@ export function MissionCard({ level, completed, close, start }: Props) {
       }}
     >
       <article>
-        <button className={styles.close} aria-label="Закрыть" onClick={close}>
-          ×
+        <button type="button" className={styles.close} aria-label="Закрыть" onClick={close}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M5 5L15 15M15 5L5 15"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
         <div className={styles.scene} aria-hidden="true">
           <IslandArt image={image} region={region} />
@@ -59,15 +66,16 @@ export function MissionCard({ level, completed, close, start }: Props) {
           </div>
         </dl>
         {playable ? (
-          <button className={styles.start} onClick={start}>
-            {done ? 'Пройти ещё раз' : 'Начать задание'} →
+          <button className={styles.start} data-effect="portal" onClick={start}>
+            {done ? 'Решить по памяти' : 'Начать задание'} →
           </button>
         ) : (
-          <p className={styles.lock}>
-            {level > availableLevels
-              ? 'Задание в разработке'
-              : 'Сначала пройди уровень ' + (level - 1)}
-          </p>
+          <p className={styles.lock}>{mission.lockedReason}</p>
+        )}
+        {done && (
+          <Link className={styles.draft} to={'/task/' + level}>
+            Открыть свой код
+          </Link>
         )}
       </article>
     </dialog>

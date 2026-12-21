@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import styles from './MapAtmosphere.module.css'
 
 const stars = [
@@ -15,14 +16,14 @@ const stars = [
   [943, 643],
 ]
 
-export function MapAtmosphere({ region }: { region: number }) {
+export const MapAtmosphere = memo(function MapAtmosphere({ region }: { region: number }) {
   return (
-    <div className={styles.sky} aria-hidden="true">
+    <div data-valley={region === 0} className={styles.sky} aria-hidden="true">
       <svg viewBox="0 0 1586 992" preserveAspectRatio="none" focusable="false">
         <defs>
           <image
             id="valley"
-            href="/map-night.png"
+            href="/map-night.webp"
             width="1586"
             height="992"
             preserveAspectRatio="none"
@@ -51,7 +52,7 @@ export function MapAtmosphere({ region }: { region: number }) {
             opacity={region === i + 1 ? 1 : 0}
           >
             <image
-              href={i === 4 ? '/citadel.png' : '/regions.png'}
+              href={i === 4 ? (region >= 4 ? '/citadel.webp' : undefined) : '/regions.webp'}
               x={i % 2 ? -1586 : 0}
               y={i === 2 || i === 3 ? -992 : 0}
               width={i === 4 ? 1586 : 3172}
@@ -95,4 +96,4 @@ export function MapAtmosphere({ region }: { region: number }) {
       ))}
     </div>
   )
-}
+})

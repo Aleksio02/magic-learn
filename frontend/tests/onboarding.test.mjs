@@ -27,7 +27,9 @@ test('Знакомство продолжается после перезагр�
 })
 test('Пропуск, повтор и сохранение награды', () => {
   const guide = createTutorials(storage())
-  guide.finish('intro', true)
+  guide.finish('intro')
+  assert.equal(guide.step('rescue'), '')
+  guide.setHints(false)
   assert.equal(guide.step('rescue'), null)
   guide.setHints(true)
   assert.equal(guide.step('rescue'), '')

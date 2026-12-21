@@ -1,8 +1,10 @@
+import { memo } from 'react'
 import { CitadelIsland } from './CitadelIsland'
 import type { Citadel } from '../../domain/course/regions'
 import styles from './LevelNode.module.css'
 
 interface LevelNodeProps {
+  nearby: boolean
   region: number
   level: number
   status: 'completed' | 'current' | 'locked'
@@ -17,16 +19,24 @@ export function IslandArt({ region, image }: Pick<LevelNodeProps, 'region' | 'im
       src={`/island-${image}.svg`}
       alt=""
       draggable="false"
-      loading="lazy"
+      decoding="async"
       style={{ filter: `url(#island-light-${region})` }}
     />
   )
 }
 
-export function LevelNode({ region, level, status, image, onEnter }: LevelNodeProps) {
+export const LevelNode = memo(function LevelNode({
+  nearby,
+  region,
+  level,
+  status,
+  image,
+  onEnter,
+}: LevelNodeProps) {
   const labels = { current: 'текущий', completed: 'пройден', locked: 'закрыт' }
   return (
     <div
+      data-nearby={nearby}
       data-region={region}
       data-landmark={typeof image === 'string' ? image : undefined}
       className={`${styles.wrapper} ${styles[status]}`}
@@ -34,6 +44,8 @@ export function LevelNode({ region, level, status, image, onEnter }: LevelNodePr
     >
       <button
         type="button"
+        data-effect={status === 'locked' ? 'locked' : 'island'}
+        data-tone={level - 1}
         className={styles.target}
         aria-haspopup="dialog"
         aria-current={status === 'current' ? 'step' : undefined}
@@ -41,7 +53,7 @@ export function LevelNode({ region, level, status, image, onEnter }: LevelNodePr
         onClick={() => onEnter(level)}
       >
         <span className={styles.island} aria-hidden="true">
-          <IslandArt image={image} region={region} />
+          {nearby && <IslandArt image={image} region={region} />}
           {status === 'completed' && <span className={styles.bloom}>✦</span>}
         </span>
         <span className={styles.medallion}>
@@ -67,4 +79,4 @@ export function LevelNode({ region, level, status, image, onEnter }: LevelNodePr
       </button>
     </div>
   )
-}
+})

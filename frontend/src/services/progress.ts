@@ -1,6 +1,7 @@
 import { pythonCourse } from '../domain/course/catalog.ts'
 import { canPlay } from '../domain/course/access.ts'
-import { local, session, type KeyValueStore } from '../infrastructure/storage.ts'
+import type { KeyValueStore } from '../infrastructure/storage.ts'
+import { local, session, isDemo } from './workspace.ts'
 
 export interface ProgressRepository {
   readProgress(): number
@@ -12,7 +13,7 @@ export interface ProgressRepository {
 export function createGuestProgress(
   store: KeyValueStore,
   rewards: KeyValueStore,
-  initial = 3,
+  initial = 0,
   course: { id: string; published: number } = pythonCourse,
 ): ProgressRepository {
   // Preserve the original Python keys for guests who already have saved levels.
@@ -35,16 +36,17 @@ export function createGuestProgress(
   }
 }
 
-export const { readProgress, completeLevel, pendingReward, clearReward } = createGuestProgress(
-  local,
-  session,
-)
-
-export function courseProgress(course: { id: string; published: number }) {
+function progress(course: { id: string; published: number } = pythonCourse) {
   return createGuestProgress(
     local,
     session,
-    course.id === pythonCourse.id ? 3 : 0,
+    isDemo() && course.id === pythonCourse.id ? 3 : 0,
     course,
-  ).readProgress()
+  )
 }
+export const readProgress = () => progress().readProgress()
+export const completeLevel = (level: number) => progress().completeLevel(level)
+export const clearReward = () => progress().clearReward()
+export const pendingReward = () => progress().pendingReward()
+export const courseProgress = (course: { id: string; published: number }) =>
+  progress(course).readProgress()

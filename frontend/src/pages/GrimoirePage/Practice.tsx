@@ -1,12 +1,16 @@
-import { usePracticeLog } from '../../features/tracking/usePracticeLog'
+import { useDraft } from '../../features/drafts/useDraft'
+import { DraftBar, ResultNotice } from '../../features/drafts/DraftBar'
+import { usePracticeClock } from '../../features/learning/usePracticeClock'
 import { useEffect, useRef, useState } from 'react'
-import { executePython } from '../../services/practice'
+import { useClient } from '../../bindings/learning'
 import type { Lesson } from '../../services/grimoire'
 import styles from './GrimoirePage.module.css'
 
 export function Practice({ chapter }: { chapter: Lesson }) {
-  const tracker = usePracticeLog(chapter.id)
-  const [code, setCode] = useState(chapter.example)
+  const client = useClient()
+  const takeSeconds = usePracticeClock()
+  const draft = useDraft('chapter', chapter.id, chapter.example)
+  const { code, setCode } = draft
   const [output, setOutput] = useState('')
   const [running, setRunning] = useState(false)
   const controller = useRef<AbortController | null>(null)
@@ -15,17 +19,15 @@ export function Practice({ chapter }: { chapter: Lesson }) {
 
   async function run() {
     if (controller.current) return
+    draft.markRun()
     const request = new AbortController()
     controller.current = request
     setRunning(true)
     setOutput('Запускаем Python…')
     try {
-      const [result] = await executePython(code, [[]], request.signal)
-      tracker.log('example')
+      const result = await client.example(chapter.id, code, takeSeconds(), request.signal)
       setOutput(result || 'Программа завершилась без вывода.')
     } catch (error) {
-      if (!request.signal.aborted)
-        tracker.log('error', error instanceof Error ? error.message : undefined)
       setOutput(error instanceof Error ? error.message : 'Ошибка выполнения')
     } finally {
       controller.current = null
@@ -40,16 +42,8 @@ export function Practice({ chapter }: { chapter: Lesson }) {
       <div className={styles.editor}>
         <header>
           <strong>Python</strong>
-          <button
-            disabled={running}
-            onClick={() => {
-              setCode(chapter.example)
-              setOutput('')
-            }}
-          >
-            ↺ Сбросить
-          </button>
         </header>
+        <DraftBar draft={draft} busy={running} />
         <textarea
           aria-label="Код Python"
           spellCheck={false}
@@ -59,7 +53,6 @@ export function Practice({ chapter }: { chapter: Lesson }) {
           rows={Math.max(6, code.split('\n').length)}
           value={code}
           onChange={(event) => {
-            setOutput('')
             setCode(event.target.value)
           }}
         />
@@ -70,7 +63,10 @@ export function Practice({ chapter }: { chapter: Lesson }) {
         </footer>
       </div>
       <strong>Вывод</strong>
-      <pre aria-live="polite">{output || 'Здесь появится результат запуска'}</pre>
+      <ResultNotice stale={draft.stale} />
+      {!draft.stale && (
+        <pre aria-live="polite">{output || 'Здесь появится результат запуска'}</pre>
+      )}
     </section>
   )
 }

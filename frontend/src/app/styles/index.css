@@ -10,8 +10,7 @@ body {
   font-family: var(--font-main);
   background-color: var(--bg-main);
   color: var(--text-primary);
-  min-height: 100vh;
-  /* Запрещаем скролл всему окну, если будем делать фиксированный интерфейс */
+  min-height: 100dvh;
   overflow: hidden;
 }
 
@@ -25,4 +24,33 @@ button {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+:where(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+:where(main) :where(h1, h2, p, pre) {
+  overflow-wrap: anywhere;
+}
+:where(main) :where(button, a, input, select, textarea) {
+  touch-action: manipulation;
+}
+[data-motion='false'] *,
+[data-motion='false'] *::before,
+[data-motion='false'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

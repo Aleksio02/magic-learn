@@ -1,12 +1,17 @@
-import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { authenticate, type AuthMode } from '../../services/auth'
+import { PasswordField } from './PasswordField'
+import { useState, useRef, useEffect, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useClient } from '../../bindings/learning'
+import type { AuthMode } from '../../services/auth'
 import styles from './AuthForm.module.css'
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
+  const client = useClient()
+  const job = useRef<AbortController | null>(null)
+  useEffect(() => () => job.current?.abort(), [mode])
   const navigate = useNavigate()
   const register = mode === 'register'
-  const [visible, setVisible] = useState(false)
+
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
 
@@ -25,7 +30,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
     setPending(true)
     try {
-      await authenticate(mode, email, password)
+      const request = new AbortController()
+      job.current = request
+      const outcome = await client.authenticate(mode, email, password, request.signal)
+      if (request.signal.aborted) return
+      if (outcome === 'verify') {
+        void navigate('/verify-email', { replace: true, state: { email } })
+        return
+      }
       void navigate('/courses', { replace: true })
     } catch (failure) {
       setError(
@@ -53,47 +65,18 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             required
           />
         </label>
-        <label htmlFor="auth-password">Пароль</label>
-        <div className={styles.password}>
-          <input
-            id="auth-password"
-            name="password"
-            type={visible ? 'text' : 'password'}
-            autoComplete={register ? 'new-password' : 'current-password'}
-            placeholder={register ? 'Не менее 8 символов' : 'Введите пароль'}
-            minLength={register ? 8 : undefined}
-            required
-          />
-          <button
-            type="button"
-            aria-label={visible ? 'Скрыть пароль' : 'Показать пароль'}
-            onClick={() => setVisible(!visible)}
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z" />
-              <circle cx="12" cy="12" r="3" />
-              {visible && <path d="m3 3 18 18" />}
-            </svg>
-          </button>
-        </div>
-        {register && (
-          <label>
-            Повторите пароль
-            <input
-              name="confirmation"
-              type={visible ? 'text' : 'password'}
-              autoComplete="new-password"
-              required
-            />
-          </label>
+        <PasswordField
+          name="password"
+          label="Пароль"
+          current={!register}
+          placeholder={register ? 'Не менее 8 символов' : 'Введите пароль'}
+        />
+        {register ? (
+          <PasswordField name="confirmation" label="Повторите пароль" />
+        ) : (
+          <Link className={styles.forgot} to="/forgot-password">
+            Забыли пароль?
+          </Link>
         )}
         {error && (
           <p className={styles.error} role="alert">

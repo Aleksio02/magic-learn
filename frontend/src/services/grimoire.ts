@@ -1,9 +1,11 @@
 import { recordActivity } from './atlas.ts'
-import { local } from '../infrastructure/storage.ts'
+import { local } from './workspace.ts'
 import { recordPractice } from './activity.ts'
 import { chapters, type Chapter } from '../domain/course/chapters.ts'
 import { readProgress } from './progress.ts'
 
+export const lastChapter = () => local.get('grimoire.last')
+export const rememberChapter = (id: string) => local.set('grimoire.last', id)
 export type Mark = 'favorite' | 'studied'
 
 export interface Lesson extends Chapter {

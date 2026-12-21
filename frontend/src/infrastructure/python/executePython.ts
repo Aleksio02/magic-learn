@@ -18,6 +18,7 @@ export async function executePython(
   signal.throwIfAborted()
   return new Promise((resolve, reject) => {
     const frame = document.createElement('iframe')
+    // Для каждого запуска создаём отдельный канал. Поздний ответ не попадёт в следующую попытку.
     const channel = new MessageChannel()
     frame.hidden = true
     frame.setAttribute('sandbox', 'allow-scripts')

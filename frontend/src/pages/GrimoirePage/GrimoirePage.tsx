@@ -1,8 +1,11 @@
+import { useNotify, localEventId } from '../../bindings/notifications'
+import { Resource } from '../../features/learning/Resource'
+import { useClient } from '../../bindings/learning'
 import { Mascot } from '../../shared/ui/Mascot/Mascot'
 import { motionEnabled } from '../../services/preferences'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { grimoire, type Lesson, type Mark } from '../../services/grimoire'
+import { lastChapter, rememberChapter, type Lesson, type Mark } from '../../services/grimoire'
 import { Practice } from './Practice'
 import { Contents } from './Contents'
 import styles from './GrimoirePage.module.css'
@@ -10,34 +13,29 @@ import styles from './GrimoirePage.module.css'
 const numbers = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 export default function GrimoirePage() {
+  return <Resource load={useClient().chapters}>{(items) => <Book initial={items} />}</Resource>
+}
+function Book({ initial }: { initial: Lesson[] }) {
+  const client = useClient()
+  const pending = useRef<AbortController | null>(null)
   const [params, setParams] = useSearchParams()
-  const [chapters, setChapters] = useState<Lesson[]>([])
+  const [chapters, setChapters] = useState(initial)
   const [contents, setContents] = useState(false)
-  const [error, setError] = useState('')
+  const notify = useNotify()
   const [saving, setSaving] = useState(false)
   const [direction, setDirection] = useState('')
   const page = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    let active = true
-    grimoire
-      .load()
-      .then((data) => {
-        if (active) setChapters(data)
-      })
-      .catch(() => {
-        if (active) setError('Не удалось открыть гримуар. Обнови страницу.')
-      })
-    return () => {
-      active = false
-    }
-  }, [])
+  useEffect(() => () => pending.current?.abort(), [])
 
   const index = Math.max(
     0,
-    chapters.findIndex((item) => item.id === params.get('chapter')),
+    chapters.findIndex((item) => item.id === (params.get('chapter') ?? lastChapter())),
   )
   const chapter = chapters[index]
+  useEffect(() => {
+    if (chapter?.unlocked) rememberChapter(chapter.id)
+  }, [chapter])
   const studied = chapters.filter((item) => item.studied).length
 
   function select(next: number) {
@@ -51,15 +49,30 @@ export default function GrimoirePage() {
   async function toggle(mark: Mark) {
     if (saving) return
     setSaving(true)
-    setError('')
     const value = !chapter[mark]
     try {
-      await grimoire.setMark(chapter.id, mark, value)
+      const controller = new AbortController()
+      pending.current = controller
+      await client.mark(chapter.id, mark, value, controller.signal)
+      if (controller.signal.aborted) return
+      if (value)
+        notify({
+          id: localEventId(),
+          kind: 'success',
+          title: mark === 'favorite' ? 'Добавлено в избранное' : 'Глава изучена',
+          detail: chapter.title,
+        })
       setChapters((items) =>
         items.map((item) => (item.id === chapter.id ? { ...item, [mark]: value } : item)),
       )
     } catch {
-      setError('Не удалось сохранить отметку. Попробуй ещё раз.')
+      if (!pending.current?.signal.aborted)
+        notify({
+          id: localEventId(),
+          kind: 'error',
+          title: 'Отметка не сохранена',
+          detail: 'Попробуй ещё раз.',
+        })
     } finally {
       setSaving(false)
     }
@@ -92,8 +105,7 @@ export default function GrimoirePage() {
           ☰ Оглавление и поиск
         </button>
       </header>
-      {error && <p role="alert">{error}</p>}
-      {!chapter && !error && <p>Открываем книгу…</p>}
+      {!chapter && <p>Пока нет доступных глав.</p>}
       {chapter && (
         <>
           <div className={styles.book}>

@@ -1,0 +1,72 @@
+.plan {
+  background: radial-gradient(ellipse at top right, #58437c70, transparent 58%), #1c1738;
+  border: 1px solid #715496;
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 24px);
+  margin: 16px 0;
+  color: #f5ecff;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+.plan h3 {
+  color: #ffda92;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+.plan p {
+  font-size: 14px;
+  color: #ded3f4;
+  margin: 8px 0;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.metrics span {
+  font-size: 13px;
+  border: 1px solid #65518a;
+  border-radius: 12px;
+  padding: 6px 10px;
+  background: #282047;
+}
+.metrics b {
+  color: #95f0d7;
+  margin-left: 4px;
+}
+.entry,
+.schedule {
+  border-top: 1px solid #574279;
+  padding: 12px 0;
+  margin-top: 8px;
+}
+.entry a {
+  color: #ffda92;
+  font-weight: 650;
+  display: inline-block;
+  padding: 6px 0;
+}
+.schedule a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #f6eeff;
+  padding: 8px 0;
+}
+.schedule time {
+  font-size: 13px;
+  color: #dfc5ff;
+}
+.plan summary {
+  padding: 10px 0 0;
+  cursor: pointer;
+  color: #d0bdea;
+  font-size: 14px;
+}
+.plan a:hover {
+  text-decoration: underline;
+}

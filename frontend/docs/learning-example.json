@@ -1,0 +1,400 @@
+{
+  "session": {
+    "mode": "guest",
+    "label": "Гостевой профиль",
+    "identity": {
+      "name": "Юный маг",
+      "portrait": "bridge-fox"
+    }
+  },
+  "dashboard": {
+    "completed": 1,
+    "currentLevel": 2,
+    "missions": {
+      "1": {
+        "title": "Поисковая смена",
+        "description": "После бури экипажи потеряли связь. Выбери площадку для вышки так, чтобы её сигнал охватил как можно больше людей.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": true,
+        "playable": true,
+        "status": "completed",
+        "lockedReason": "",
+        "path": "/task/1?review=1"
+      },
+      "2": {
+        "title": "Самое большое число",
+        "description": "Сравни показания датчиков в списке и выведи самое большое значение. Учти, что все числа могут быть отрицательными.",
+        "difficulty": 1,
+        "crystals": 10,
+        "published": true,
+        "playable": true,
+        "status": "current",
+        "lockedReason": "",
+        "path": "/task/2"
+      },
+      "3": {
+        "title": "Количество чётных",
+        "description": "В долину приходят зашифрованные сигналы. Подсчитай, сколько чисел в списке делятся на два без остатка.",
+        "difficulty": 1,
+        "crystals": 10,
+        "published": true,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Сначала пройди уровень 2",
+        "path": "/task/3"
+      },
+      "4": {
+        "title": "Максимальная сумма пары",
+        "description": "Два соседних кристалла питают портал. Найди среди соседних чисел списка пару с наибольшей суммой и выведи эту сумму.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": true,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Сначала пройди уровень 3",
+        "path": "/task/4"
+      },
+      "5": {
+        "title": "Пики сигнала",
+        "description": "Найди всплески сигнала в лесу. Подсчитай измерения, которые строго больше обоих соседей. Крайние точки пропусти.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": true,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Сначала пройди уровень 4",
+        "path": "/task/5"
+      },
+      "6": {
+        "title": "Журнал следопыта",
+        "description": "Прочитай записи из файла и собери координаты лесных маяков в список пар.",
+        "difficulty": 1,
+        "crystals": 10,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/6"
+      },
+      "7": {
+        "title": "Водопад",
+        "description": "Отбери точки, которые попали в границы прямоугольной области у водопада.",
+        "difficulty": 1,
+        "crystals": 10,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/7"
+      },
+      "8": {
+        "title": "Корни великого древа",
+        "description": "Удали повторяющиеся координаты корней и подсчитай число уникальных точек.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/8"
+      },
+      "9": {
+        "title": "Грани кристалла",
+        "description": "Вычисли расстояние между двумя кристаллами по их координатам.",
+        "difficulty": 1,
+        "crystals": 10,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/9"
+      },
+      "10": {
+        "title": "Радиус сияния",
+        "description": "Определи, сколько осколков находится внутри заданного круга или на его границе.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/10"
+      },
+      "11": {
+        "title": "Ближайший сосед",
+        "description": "Для каждого кристалла найди расстояние до ближайшего другого кристалла.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/11"
+      },
+      "12": {
+        "title": "Глубина пещеры",
+        "description": "Найди самую удалённую пару точек среди всех кристаллов пещеры.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/12"
+      },
+      "13": {
+        "title": "Карта неба",
+        "description": "Разбери строки наблюдений с десятичными запятыми и получи координаты звёзд.",
+        "difficulty": 1,
+        "crystals": 10,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/13"
+      },
+      "14": {
+        "title": "Меридиан",
+        "description": "Раздели звёзды на две группы по положению относительно заданной прямой.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/14"
+      },
+      "15": {
+        "title": "Орбита",
+        "description": "Для каждой точки группы вычисли сумму расстояний до остальных точек.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/15"
+      },
+      "16": {
+        "title": "Центр наблюдений",
+        "description": "Выбери звезду с наименьшей суммой расстояний до остальных звёзд группы.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/16"
+      },
+      "17": {
+        "title": "Звёздные нити",
+        "description": "Соедини пары звёзд, расстояние между которыми не превышает заданный порог.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/17"
+      },
+      "18": {
+        "title": "Цепочка света",
+        "description": "Найди все звёзды, до которых можно добраться от маяка по цепочке связей.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/18"
+      },
+      "19": {
+        "title": "Созвездия",
+        "description": "Разбей карту звёзд на связные группы и определи размер каждой группы.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/19"
+      },
+      "20": {
+        "title": "Световые центры",
+        "description": "Для каждого созвездия найди точку с минимальной суммой расстояний до остальных.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/20"
+      },
+      "21": {
+        "title": "Акведук",
+        "description": "Прочитай координаты источников из файла и раздели их на два кластера.",
+        "difficulty": 2,
+        "crystals": 20,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/21"
+      },
+      "22": {
+        "title": "Башенные часы",
+        "description": "Найди центры трёх кластеров и вычисли средние значения их координат.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/22"
+      },
+      "23": {
+        "title": "Архив цитадели",
+        "description": "Исключи одиночные точки из набора наблюдений перед поиском центров.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/23"
+      },
+      "24": {
+        "title": "Звёздные врата",
+        "description": "Подбери порог расстояния для разделения точек и проверь число полученных кластеров.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/24"
+      },
+      "25": {
+        "title": "Сердце цитадели",
+        "description": "Обработай два файла наблюдений, найди центры кластеров и подготовь итоговые координаты для ответа.",
+        "difficulty": 3,
+        "crystals": 30,
+        "published": false,
+        "playable": false,
+        "status": "locked",
+        "lockedReason": "Задание в разработке",
+        "path": "/task/25"
+      }
+    },
+    "total": 25,
+    "published": 5,
+    "finished": false,
+    "reward": 1,
+    "crystals": 30,
+    "rank": "Ученик",
+    "awards": [
+      {
+        "icon": "star",
+        "title": "Первый шаг",
+        "goal": "Пройти первый уровень",
+        "count": 1,
+        "target": 1,
+        "earned": true,
+        "id": "first-step"
+      },
+      {
+        "icon": "book",
+        "title": "Ученик",
+        "goal": "Пройти три разных уровня",
+        "count": 1,
+        "target": 3,
+        "earned": false,
+        "id": "three-levels"
+      },
+      {
+        "icon": "code",
+        "title": "Практик",
+        "goal": "Пройти пять разных уровней",
+        "count": 1,
+        "target": 5,
+        "earned": false,
+        "id": "five-levels"
+      },
+      {
+        "icon": "trophy",
+        "title": "Своими силами",
+        "goal": "Решить задачу без подсказки",
+        "count": 0,
+        "target": 1,
+        "earned": false,
+        "id": "independent"
+      },
+      {
+        "icon": "flask",
+        "title": "Эксперт",
+        "goal": "Решить три разные задачи без подсказок",
+        "count": 0,
+        "target": 3,
+        "earned": false,
+        "id": "expert"
+      },
+      {
+        "icon": "crown",
+        "title": "По памяти",
+        "goal": "В срок или позже повторить задачу без подсказки",
+        "count": 0,
+        "target": 1,
+        "earned": false,
+        "id": "recall"
+      }
+    ],
+    "plan": {
+      "ready": [],
+      "upcoming": [],
+      "unassessed": [
+        {
+          "level": 1,
+          "due": null,
+          "reason": "recall"
+        }
+      ],
+      "retained": 0,
+      "independent": 0
+    },
+    "refreshAt": null
+  },
+  "task": {
+    "level": 2,
+    "recall": false,
+    "prompt": "Что произойдёт, если в списке только отрицательные числа?",
+    "kind": "exercise",
+    "starter": "# Список values уже задан\nprint(values)\n",
+    "title": "Самое большое число",
+    "instruction": "Выведите наибольшее число списка values.",
+    "example": "values = [3, 7, -2, 8, 5]",
+    "answer": "8"
+  },
+  "run": {
+    "text": "8",
+    "passed": false
+  },
+  "failed": {
+    "text": "× Тест 1 · ожидалось 8, получено 0\n× Тест 2 · ожидалось -3, получено 0\n✓ Тест 3 пройден\n× Тест 4 · ожидалось 11, получено 0\n× Тест 5 · ожидалось 3, получено 0",
+    "passed": false
+  },
+  "hint": "Сравнивайте числа с первым элементом списка.",
+  "passed": {
+    "text": "✦ Задание пройдено!\nОткрой уровень заново и проверь себя в режиме «По памяти».\n✓ Тест 1 пройден\n✓ Тест 2 пройден\n✓ Тест 3 пройден\n✓ Тест 4 пройден\n✓ Тест 5 пройден",
+    "passed": true,
+    "events": [
+      {
+        "id": "python-ege:reward:2",
+        "kind": "reward",
+        "crystals": 10,
+        "title": "Награда за уровень 2",
+        "detail": "Первое прохождение"
+      }
+    ]
+  }
+}

@@ -1,9 +1,7 @@
+import type { AtlasView } from '../../services/contracts/learning'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { chapters } from '../../domain/course/chapters'
-import { canPlay, availableLevels } from '../../domain/course/access'
-import { missionFor } from '../../domain/course/missions'
-import { skills, type Skill } from '../../domain/atlas/skills'
+import { type Skill } from '../../domain/atlas/skills'
 import { actions, statuses, type Summary } from '../../domain/atlas/stats'
 import { Mascot } from '../../shared/ui/Mascot/Mascot'
 import styles from './Atlas.module.css'
@@ -17,11 +15,7 @@ function date(at: number) {
     minute: '2-digit',
   })
 }
-function location(source: string | number) {
-  return typeof source === 'number'
-    ? 'Уровень ' + source + ' · ' + missionFor(source).title
-    : 'Гримуар · ' + chapters.find((c) => c.id === source)?.title
-}
+
 function duration(seconds: number) {
   return seconds >= 60
     ? Math.floor(seconds / 60) + ' мин ' + (seconds % 60) + ' с'
@@ -91,41 +85,25 @@ interface Props {
   skill: Skill
   stats: Summary
   now: number
-  completed: number
+  view: AtlasView
   demo: boolean
   motion: boolean
   pick: (id: string) => void
   close: () => void
 }
-export function SkillPanel({
-  skill,
-  stats,
-  now,
-  completed,
-  demo,
-  motion,
-  pick,
-  close,
-}: Props) {
+export function SkillPanel({ skill, stats, now, view, demo, motion, pick, close }: Props) {
   const [tab, setTab] = useState(0)
+  const { skills, missions, chapters } = view
+  function location(source: string | number) {
+    return typeof source === 'number'
+      ? 'Уровень ' + source + ' · ' + missions[source].title
+      : 'Гримуар · ' + chapters.find((c) => c.id === source)?.title
+  }
   const chapter = chapters.find((item) => item.id === skill.chapter)!
-  const unlocked = completed >= chapter.unlockAfter
+  const unlocked = chapter.unlocked
   const recent = stats.history[0]
-  const practice = skill.levels.filter((level) => canPlay(level, completed))
-  const next = practice.find((level) => level > completed) ?? practice[0]
+  const { next, advice } = view.guidance[skills.findIndex((s) => s.id === skill.id)]
   const theory = '/grimoire?chapter=' + chapter.id
-  const advice =
-    stats.status === 6
-      ? 'Пора проверить навык ещё раз. Попробуй решить задачу без подсказки.'
-      : recent?.kind === 'failed' || recent?.kind === 'error'
-        ? 'Загляни в историю и разберись, где возникла ошибка.'
-        : !unlocked
-          ? 'Теория откроется после уровня ' +
-            chapter.unlockAfter +
-            '. Пока можно повторить смежные темы.'
-          : !stats.independent
-            ? 'Попробуй решить задание без подсказки.'
-            : 'Попробуй применить навык в другой задаче.'
   return (
     <aside className={styles.panel} aria-label="Карточка навыка">
       <button className={styles.close} aria-label="Закрыть карточку" onClick={close}>
@@ -180,7 +158,7 @@ export function SkillPanel({
                   ? location(stats.lastUse.source) + ' · ' + date(stats.lastUse.at)
                   : '—',
               ],
-              ['Активное время', duration(stats.seconds)],
+              ['Активное время ≈', duration(stats.seconds)],
               ['Решено уровней', stats.solved + ' из ' + skill.levels.length],
               ['Без подсказки', stats.independent],
               ['Проверок', stats.checks],
@@ -204,10 +182,11 @@ export function SkillPanel({
               100%.
             </p>
             <p>
-              Учитываются последние 500 событий курса. Время считается между действиями до
-              запуска, проверки или подсказки, с паузой после минуты бездействия. Занятие может
-              относиться к нескольким навыкам. Повторение предлагается через 3 дня, после
-              закрепления — через 14.
+              Снимки кода сохраняются для последних 500 событий. Время считается между
+              действиями до запуска, проверки или подсказки, с паузой после минуты бездействия.
+              Занятие может относиться к нескольким навыкам. После решения без подсказки
+              повтори задачу по памяти через 3 дня, после исправления ошибки — через день.
+              После успешного повторения интервал составит 14 дней.
             </p>
           </details>
         </>
@@ -243,7 +222,7 @@ export function SkillPanel({
                   <pre>{event.code}</pre>
                 </>
               )}
-              {typeof event.source === 'number' && !canPlay(event.source, completed) ? (
+              {typeof event.source === 'number' && !missions[event.source]?.playable ? (
                 <small>Уровень пока закрыт</small>
               ) : (
                 <Link
@@ -283,13 +262,13 @@ export function SkillPanel({
           <h3>Где применяется</h3>
           {skill.levels.map((level) => (
             <div className={styles.level} key={level}>
-              {level}. {missionFor(level).title}
-              {canPlay(level, completed) ? (
-                <Link to={'/task/' + level}>
-                  {level <= completed ? 'Повторить' : 'Начать'} →
+              {level}. {missions[level].title}
+              {missions[level]?.playable ? (
+                <Link to={missions[level].path}>
+                  {missions[level].status === 'completed' ? 'Повторить' : 'Начать'} →
                 </Link>
               ) : (
-                <small>{level > availableLevels ? 'В разработке' : 'Закрыто'}</small>
+                <small>{!missions[level].published ? 'В разработке' : 'Закрыто'}</small>
               )}
             </div>
           ))}
@@ -297,7 +276,7 @@ export function SkillPanel({
       )}
       <div className={styles.cta}>
         {next ? (
-          <Link to={'/task/' + next}>Практика · Уровень {next} →</Link>
+          <Link to={missions[next].path}>Практика · Уровень {next} →</Link>
         ) : unlocked ? (
           <Link to={theory}>Открыть гримуар →</Link>
         ) : (

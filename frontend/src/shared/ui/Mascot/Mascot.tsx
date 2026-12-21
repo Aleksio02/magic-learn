@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { memo, useEffect, useId, useRef, useState } from 'react'
 import { Body, Tail, Wave } from './Body'
 import { Face, Palette, type MascotState } from './Face'
 import styles from './Mascot.module.css'
@@ -11,7 +11,7 @@ interface Props {
   motion?: boolean
 }
 
-export function Mascot({
+export const Mascot = memo(function Mascot({
   className,
   state = 'idle',
   interactive = false,
@@ -35,21 +35,27 @@ export function Mascot({
     if (!svg || !motion || pose !== 'idle') return
     const element = svg
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
+    let frame = 0,
+      clientX = 0,
+      clientY = 0
     function reset() {
       cancelAnimationFrame(frame)
+      frame = 0
       element.style.removeProperty('--look-x')
       element.style.removeProperty('--look-y')
       element.style.removeProperty('--lean')
     }
     function follow(event: PointerEvent) {
       if (event.pointerType === 'touch' || reduce.matches) return
-      cancelAnimationFrame(frame)
+      clientX = event.clientX
+      clientY = event.clientY
+      if (frame) return
       frame = requestAnimationFrame(() => {
+        frame = 0
         const bounds = element.getBoundingClientRect()
         if (!bounds.width) return
-        const dx = event.clientX - bounds.left - bounds.width * 0.54
-        const dy = event.clientY - bounds.top - bounds.height * 0.46
+        const dx = clientX - bounds.left - bounds.width * 0.54
+        const dy = clientY - bounds.top - bounds.height * 0.46
         const distance = Math.max(bounds.width * 0.6, Math.hypot(dx, dy))
         element.style.setProperty('--look-x', (6 * dx) / distance + 'px')
         element.style.setProperty('--look-y', (4 * dy) / distance + 'px')
@@ -139,6 +145,8 @@ export function Mascot({
     <button
       className={`${styles.pet} ${className ?? ''}`}
       type="button"
+      data-mascot=""
+      data-effect="lumi"
       aria-label="Поздороваться с лисёнком"
       onClick={() => setGreeting(true)}
     >
@@ -149,4 +157,4 @@ export function Mascot({
       {art}
     </div>
   )
-}
+})

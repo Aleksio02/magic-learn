@@ -116,7 +116,7 @@
 .guide .fox svg {
   width: 88%;
 }
-.guide button,
+.guide button:not(.fox),
 .fire,
 .profile,
 .stats,
@@ -127,14 +127,14 @@
   border-radius: 18px;
   box-shadow: 0 8px 26px #150f302b;
 }
-.guide button {
+.guide button:not(.fox) {
   text-align: left;
   position: relative;
   padding: 14px 22px;
   color: #dfd2f3;
   font-size: 15px;
 }
-.guide button::before {
+.guide button:not(.fox)::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -177,10 +177,10 @@
   color: #c3abe9;
 }
 .viewport {
-  container-type: inline-size;
+  container-type: size;
   display: flex;
   align-items: center;
-  min-height: 360px;
+  min-height: 170px;
   flex: 1;
   overflow-x: auto;
   overflow-y: hidden;
@@ -393,7 +393,7 @@
   .header {
     gap: 8px;
   }
-  .guide button {
+  .guide button:not(.fox) {
     padding: 10px;
   }
   .fire {
@@ -431,7 +431,7 @@
   .header {
     margin-top: 18px;
   }
-  .guide button,
+  .guide button:not(.fox),
   .guide strong {
     font-size: 13px;
   }
@@ -530,7 +530,7 @@
   .navigation {
     gap: 2px;
   }
-  .guide button {
+  .guide button:not(.fox) {
     padding: 7px;
   }
   .header .sound {
@@ -842,7 +842,7 @@
 }
 
 .body .replay {
-  background: #ffcf80;
+  background: var(--action-fill);
   color: #301947;
   padding: 12px 18px;
   font: inherit;
@@ -851,4 +851,372 @@
   cursor: pointer;
   margin-top: 16px;
   border: 0;
+}
+
+@media (max-width: 680px) {
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 2px;
+    height: 60px;
+    padding: 4px;
+    overflow: visible;
+    border-right: 0;
+    border-top: 1px solid #504379;
+  }
+  .rail button,
+  .rail a,
+  .rail a:last-child {
+    width: min(100%, 46px);
+    height: 44px;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .rail svg {
+    max-width: 65%;
+    max-height: 65%;
+  }
+}
+
+.fire {
+  white-space: nowrap;
+}
+@media (max-width: 390px) {
+  .guide button:not(.fox),
+  .guide strong {
+    font-size: 11px;
+  }
+  .header {
+    gap: 5px;
+  }
+}
+@media (max-height: 500px) {
+  .world {
+    overflow: auto;
+  }
+  .header {
+    min-height: 76px;
+  }
+}
+
+.mixer {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 10px;
+  background: linear-gradient(120deg, #382859, #211a3e);
+  border: 1px solid #73548d;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+.mixer label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+}
+.mixer span {
+  color: #ffd38b;
+  font-variant-numeric: tabular-nums;
+}
+.mixer input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 28px;
+  cursor: pointer;
+  accent-color: #ffc874;
+}
+.mixer input:focus-visible {
+  outline: 2px solid #ffd38b;
+  outline-offset: 2px;
+}
+
+.goal {
+  display: block;
+  color: #d4c2ed;
+  margin-top: 4px;
+}
+.row svg,
+.row span {
+  flex-shrink: 0;
+}
+.badges > span {
+  overflow-wrap: anywhere;
+}
+
+/* The track, its path and the reward animation share one vertical scale. */
+
+.track {
+  --map-unit: min(1px, 0.225cqh);
+  height: calc(320 * var(--map-unit));
+}
+.route {
+  height: calc(270 * var(--map-unit));
+}
+.rail img {
+  object-fit: contain;
+}
+.header,
+.footer {
+  flex: none;
+}
+@media (max-width: 680px) {
+  .rail {
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+  .guide {
+    min-width: 0;
+  }
+  .guide .fox {
+    flex-shrink: 0;
+  }
+  .header {
+    align-items: center;
+    margin-top: 12px;
+  }
+  .profile {
+    height: 42px;
+  }
+  .header .sound {
+    min-width: 40px;
+    height: 40px;
+  }
+  .footer {
+    margin-bottom: 10px;
+    gap: 7px;
+  }
+  .stats,
+  .awards {
+    padding: 9px 14px;
+  }
+  .badges {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 680px) {
+  .header {
+    margin-top: 10px;
+    align-items: center;
+  }
+  .guide {
+    --fox-size: clamp(50px, 11dvh, 76px);
+  }
+  .guide button:not(.fox) {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  .guide strong,
+  .stats strong {
+    font-size: 15px;
+  }
+  .footer {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .awards,
+  .stats {
+    padding: 8px 12px;
+  }
+  .badges {
+    margin-top: 4px;
+    gap: 3px;
+  }
+  .footer .badges svg {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+  }
+  .badges > span {
+    font-size: 0;
+    gap: 0;
+  }
+  .ring {
+    width: 44px;
+  }
+  .stats {
+    font-size: 13px;
+    gap: 8px;
+    line-height: 1.35;
+  }
+  .viewport {
+    margin-bottom: 55px;
+  }
+  .regions {
+    bottom: calc(100% + 5px);
+  }
+}
+@media (max-width: 680px) and (max-height: 730px) {
+  .footer {
+    flex-direction: row;
+  }
+  .awards,
+  .stats {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 7px 4px;
+    text-align: center;
+  }
+  .awards strong,
+  .stats strong {
+    font-size: 13px;
+    margin: 0;
+  }
+  .badges {
+    width: 100%;
+    margin: 0;
+    gap: 0;
+  }
+  .footer .badges svg {
+    width: clamp(18px, 6.6vw, 32px);
+    height: auto;
+    padding: 3px;
+  }
+  .stats strong {
+    display: block;
+  }
+  .ring {
+    width: 34px;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    font-size: 11px;
+  }
+}
+@media (max-height: 500px) {
+  .header {
+    min-height: 0;
+    margin-top: 5px;
+    gap: 6px;
+  }
+  .guide {
+    --fox-size: 48px;
+  }
+  .header .sound,
+  .profile,
+  .fire {
+    height: 40px;
+  }
+  .rail {
+    padding-block: 3px;
+    gap: 3px;
+  }
+  .rail button,
+  .rail a {
+    width: 42px;
+    max-height: 11dvh;
+  }
+  .rail img {
+    width: 40px;
+    max-height: 11dvh;
+    margin: 0;
+  }
+  .rail svg {
+    max-height: 75%;
+  }
+  .viewport {
+    min-height: 150px;
+    margin-bottom: 50px;
+  }
+  .footer {
+    margin-bottom: 5px;
+  }
+  .awards,
+  .stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 5px 9px;
+  }
+  .awards strong,
+  .stats strong {
+    font-size: 13px;
+  }
+  .badges {
+    margin: 0;
+  }
+  .footer .badges svg {
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+  }
+  .ring {
+    width: 34px;
+  }
+  .stats {
+    font-size: 12px;
+  }
+  .regions {
+    font-size: 13px;
+  }
+  .regions .gate {
+    height: 38px;
+    width: 32px;
+  }
+  .regions div button {
+    height: 24px;
+  }
+}
+@media (max-height: 500px) and (max-width: 680px) {
+  .rail {
+    height: calc(44px + env(safe-area-inset-bottom));
+    padding-bottom: calc(3px + env(safe-area-inset-bottom));
+  }
+  .rail button,
+  .rail a,
+  .rail a:last-child {
+    height: 38px;
+  }
+  .badges {
+    width: auto;
+  }
+  .footer .badges svg {
+    width: clamp(16px, 4vw, 25px);
+  }
+  .awards,
+  .stats {
+    padding: 4px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px), (max-height: 520px) {
+  .dialog {
+    width: min(94vw, 500px);
+    max-height: 93dvh;
+  }
+  .body {
+    padding: 14px;
+  }
+  .body header {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .body header button {
+    flex: none;
+  }
+  .body h2 {
+    font-size: 21px;
+  }
+  .row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mixer {
+    padding: 10px;
+  }
+  .mixer label {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: 14px;
+  }
+  .mixer input {
+    min-width: 0;
+  }
 }

@@ -1,3 +1,4 @@
+import { reviewState } from '../course/review.ts'
 import type { Skill } from './skills.ts'
 
 export const actions = {
@@ -16,6 +17,8 @@ export type Activity = {
   kind: keyof typeof actions
   seconds: number
   assisted?: boolean
+  recall?: boolean
+  startedAt?: number
   detail?: string
   code?: string
 }
@@ -46,7 +49,7 @@ export function summarize(skill: Skill, events: Activity[], unlocked: boolean, n
   let score = 0
   let confirmed = false
   let masteredAt: number | undefined
-  let latestSuccess = 0
+  const evidence = skill.levels.map((level) => reviewState(level, history, now))
   for (const event of history) {
     if (event.kind === 'studied') score = Math.max(score, 10)
     else if (event.kind !== 'hint') score = Math.max(score, 20)
@@ -54,19 +57,28 @@ export function summarize(skill: Skill, events: Activity[], unlocked: boolean, n
       if (!first.has(event.source)) first.set(event.source, event)
     }
     if (event.kind === 'passed') {
+      const repeated = solved.has(event.source)
       solved.add(event.source)
       score = Math.max(score, 40)
-      if (!event.assisted) {
+      if (!event.assisted && (!repeated || event.recall)) {
         independent.add(event.source)
         if (independent.size >= 2 && masteredAt === undefined) masteredAt = event.at
-        latestSuccess = event.at
-        confirmed = masteredAt !== undefined && latestSuccess - masteredAt >= 3 * day
+        confirmed =
+          confirmed ||
+          (masteredAt !== undefined &&
+            event.at - masteredAt >= 3 * day &&
+            !!event.recall &&
+            evidence.some((item) => item.confirmations.has(event)))
         score = confirmed ? 100 : independent.size >= 2 ? 80 : 60
       }
     }
     points.push({ at: event.at, score })
   }
-  const reviewAt = latestSuccess ? latestSuccess + (confirmed ? 14 : 3) * day : null
+  const reviewAt =
+    evidence
+      .map((i) => i.due)
+      .filter((time): time is number => time !== null)
+      .sort((a, b) => a - b)[0] ?? null
   const status =
     !unlocked && !history.length
       ? 0

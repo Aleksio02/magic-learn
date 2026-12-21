@@ -5,10 +5,11 @@ import { relative, resolve, sep } from 'node:path'
 import ts from 'typescript'
 
 const dependencies = {
-  app: ['pages', 'features', 'shared', 'services'],
-  pages: ['widgets', 'features', 'services', 'domain', 'shared'],
-  widgets: ['features', 'services', 'domain', 'shared'],
-  features: ['services', 'domain', 'shared'],
+  app: ['bindings', 'pages', 'features', 'shared', 'services'],
+  pages: ['bindings', 'widgets', 'features', 'services', 'domain', 'shared'],
+  widgets: ['bindings', 'features', 'services', 'domain', 'shared'],
+  features: ['bindings', 'services', 'domain', 'shared'],
+  bindings: ['services'],
   services: ['infrastructure', 'domain'],
   domain: [],
   infrastructure: [],
@@ -29,6 +30,22 @@ test('Слои зависят только от разрешённых моду�
         continue
       }
       const [target, module] = relative(root, resolve(root, name, '..', fileName)).split(sep)
+      if (['pages', 'widgets', 'features', 'bindings'].includes(layer)) {
+        const forbiddenService =
+          target === 'services' &&
+          [
+            'progress',
+            'practice',
+            'demo',
+            'atlas',
+            'learning',
+            'workspace',
+            'activity',
+          ].includes(module.replace(/\.ts$/, ''))
+        const forbiddenRule =
+          /domain\/course\/(access|exercises|missions|awards)(?:\.ts)?$/.test(fileName)
+        if (forbiddenService || forbiddenRule) errors.push(name + ' → ' + fileName)
+      }
       if (layer === target) {
         if (['pages', 'features', 'widgets'].includes(layer) && slice !== module)
           errors.push(name + ' → ' + fileName)

@@ -82,7 +82,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-motion='true'] .landscape {
-    transition: opacity 850ms ease-in-out;
+    transition: opacity 340ms ease-in-out;
   }
   .mote {
     animation: drift linear infinite;
@@ -100,4 +100,9 @@
   100% {
     translate: -12px -155px;
   }
+}
+
+.sky[data-valley='false'] :is(.mist, .front) {
+  visibility: hidden;
+  transition: visibility 0s 340ms;
 }

@@ -1,0 +1,47 @@
+.music {
+  position: relative;
+  margin-left: auto;
+  z-index: 2;
+}
+.music button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 24px;
+  border: 1px solid #eeae87;
+  background: linear-gradient(130deg, #45305e, #1d173c);
+  color: #ffda93;
+  padding: 0 18px;
+  min-height: 44px;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  box-shadow:
+    inset 0 0 0 3px #241b39,
+    0 4px 16px #21123a55;
+}
+.music button:hover {
+  color: #fff3cb;
+  border-color: #ffe8b9;
+  box-shadow: 0 0 18px #ffa6a257;
+}
+.music small {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 200px;
+  background: #231a40;
+  padding: 10px;
+  font: 14px system-ui;
+  border-radius: 12px;
+}
+@media (max-width: 480px) {
+  .music span {
+    display: none;
+  }
+  .music button {
+    width: 44px;
+    padding: 0;
+  }
+}

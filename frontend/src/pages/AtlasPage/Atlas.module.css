@@ -7,7 +7,7 @@
   flex-direction: column;
   background:
     linear-gradient(180deg, #100d29a6, #19103455),
-    url('/map-night.png') center/cover;
+    url('/map-night.webp') center/cover;
   padding: 0 clamp(12px, 2.4vw, 48px) 2.5vh;
 }
 .page :is(button, input, select) {
@@ -463,9 +463,7 @@
   padding: 13px;
   border-radius: 14px;
 }
-.shade {
-  display: none;
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .page[data-motion='true'] .gem:after {
     animation: rotate 24s linear infinite;
@@ -498,13 +496,6 @@
   }
 }
 @media (max-width: 1199px) {
-  .shade {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: #110d28aa;
-    z-index: 2;
-  }
   .panel {
     position: fixed;
     right: 2vw;
@@ -597,5 +588,58 @@
   }
   .note {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .page header h1 {
+    font-size: 18px;
+  }
+  .page header span {
+    font-size: 10px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .toolbar input {
+    min-width: 100px;
+  }
+  .panel h2 {
+    overflow-wrap: anywhere;
+  }
+}
+.panel dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .toolbar input[type='search'] {
+    font-size: 16px;
+    min-width: 110px;
+  }
+  .toolbar select {
+    max-width: 100%;
+  }
+  .page header a {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+  }
+  .panel {
+    max-height: 96dvh;
+  }
+}
+@media (max-height: 500px) {
+  .panel {
+    top: 2dvh;
+    bottom: 2dvh;
+  }
+  .page footer {
+    padding-block: 4px;
+    min-height: 34px;
+  }
+  .zoom {
+    bottom: -34px;
   }
 }

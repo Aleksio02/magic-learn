@@ -25,3 +25,11 @@
   /* Шрифты */
   --font-main: 'Inter', system-ui, -apple-system, sans-serif;
 }
+
+:root {
+  --gold-light: #ffda93;
+  --action-fill: linear-gradient(125deg, #ffe1a0, #f4b65b);
+  --action-text: #38223b;
+  --panel-shadow: 0 12px 30px #130e262e;
+  --code-font: Consolas, 'Courier New', monospace;
+}

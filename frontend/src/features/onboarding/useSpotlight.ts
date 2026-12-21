@@ -1,13 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
-import { currentLevelFor } from '../../domain/course/access'
-import { readProgress } from '../../services/progress'
 
 export function findTarget(target?: string) {
   if (!target) return null
   const selector =
-    target === 'island'
-      ? '[data-level="' + currentLevelFor(readProgress()) + '"] button'
-      : '[data-tour="' + target + '"]'
+    target === 'island' ? '[data-current="true"] button' : '[data-tour="' + target + '"]'
   return document.querySelector<HTMLElement>(selector)
 }
 

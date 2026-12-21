@@ -1,34 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="_Слой_1" data-name="Слой 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 93 121.55">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 134 134" role="img" aria-labelledby="name">
+  <title id="name">Magic Learn — Люми и волшебный гримуар</title>
   <defs>
-    <style>
-      .cls-1 {
-        fill: #281b30;
-      }
-
-      .cls-2 {
-        fill: #362f59;
-      }
-
-      .cls-3 {
-        fill: #1f1c37;
-      }
-
-      .cls-4 {
-        fill: #f8c375;
-      }
-    </style>
-  </defs>
-  <g>
-    <g>
-      <path class="cls-2" d="M45.85.05l.3,1.3c1.58,6.68,4.36,13.01,8.21,18.7h-17.16c3.85-5.68,6.63-12.02,8.21-18.7l.3-1.3c.01-.06.1-.06.12,0h.01Z"/>
-      <ellipse class="cls-2" cx="46.03" cy="61.48" rx="41.5" ry="44"/>
-      <path class="cls-2" d="M45.93,121.44l.22-.92c1.56-6.6,4.31-12.85,8.11-18.47h-16.95c3.8,5.61,6.55,11.87,8.11,18.47l.22.92c.04.15.25.15.29,0Z"/>
-      <ellipse class="cls-3" cx="46.03" cy="61.48" rx="39.61" ry="42"/>
-      <polygon class="cls-2" points="0 60.98 6 65.48 6 56.48 0 60.98"/>
-      <polygon class="cls-2" points="93 60.98 87 65.48 87 56.48 93 60.98"/>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff3ba"/>
+      <stop offset=".48" stop-color="#ffce72"/>
+      <stop offset="1" stop-color="#ee844e"/>
+    </linearGradient>
+    <linearGradient id="fur" gradientUnits="userSpaceOnUse" x2="0" y1="10" y2="98">
+      <stop stop-color="#fff4c9"/>
+      <stop offset=".46" stop-color="#ffcd81"/>
+      <stop offset="1" stop-color="#ff8158"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#fffef2"/>
+      <stop offset=".7" stop-color="#ffeed2"/>
+      <stop offset="1" stop-color="#ffb982"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".15" y2="1">
+      <stop stop-color="#7244ab"/>
+      <stop offset="1" stop-color="#2a184d"/>
+    </linearGradient>
+    <g id="half">
+      <!-- The gilded cover and the folded edge of a page. -->
+      <path d="M64 119C46 105 27 103 9 102L4 76Q41 76 64 101" fill="url(#ink)" stroke="#25163f" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M64 117Q44 102 10 101L6 79" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M13 81L16 95Q45 97 64 112V97Z" fill="#ad83f9"/>
+      <!-- An ear, the face, and a tuft curling into the book. -->
+      <path d="M64 49C45 47 39 22 10 11Q6 10 6 15C5 35 9 54 18 64Q12 69 2 69Q6 78 15 83L21 89C39 92 52 101 64 109" stroke="#29183e" stroke-width="6" stroke-linejoin="round" fill="url(#fur)"/>
+      <path d="M12 18C26 25 37 37 42 46L30 49L22 61Q12 43 12 18Z" fill="url(#ink)"/>
+      <path d="M17 29Q28 41 29 49L22 58Q17 44 17 29" fill="#df85ac"/>
+      <path d="M20 61Q23 50 17 42Q28 43 32 51L30 44Q41 47 43 55Z" fill="#fff1d2"/>
+      <path d="M14 72C26 55 31 44 47 45Q60 51 64 67V99L26 86Z" fill="url(#fur)"/>
+      <path d="M64 86C52 85 48 69 29 66Q32 70 32 73Q20 68 6 72Q13 83 27 83L17 89C38 90 53 96 64 108Z" fill="url(#paper)"/>
+      <path d="M27 81Q44 81 56 94Q44 86 31 86L36 83Z" fill="#ffc59f"/>
+      <path d="M27 67Q40 52 51 68Q53 73 49 72Q40 64 31 69Q26 71 27 67Z" fill="#321942"/>
     </g>
-    <path class="cls-4" d="M46.54,29.81l5.12,19.65c.09.36.51.51.82.3l12.51-8.62c.49-.33,1.07.25.74.74l-8.62,12.51c-.21.3-.05.72.3.82l19.65,5.12c.53.14.53.89,0,1.03l-19.65,5.12c-.36.09-.51.51-.3.82l8.62,12.51c.33.49-.25,1.07-.74.74l-12.51-8.62c-.3-.21-.72-.05-.82.3l-5.12,19.65c-.14.53-.89.53-1.03,0l-5.12-19.65c-.09-.36-.51-.51-.82-.3l-12.51,8.62c-.49.33-1.07-.25-.74-.74l8.62-12.51c.21-.3.05-.72-.3-.82l-19.65-5.12c-.53-.14-.53-.89,0-1.03l19.65-5.12c.36-.09.51-.51.3-.82l-8.62-12.51c-.33-.49.25-1.07.74-.74l12.51,8.62c.3.21.72.05.82-.3l5.12-19.65c.14-.53.89-.53,1.03,0Z"/>
-  </g>
-  <path class="cls-1" d="M52.89,57.3l8.51,3.11c.4.14.4.7,0,.85l-8.51,3.11c-1.54.56-2.73,1.8-3.23,3.36l-3.2,10.01c-.13.42-.73.42-.86,0l-3.2-10.01c-.5-1.56-1.69-2.8-3.23-3.36l-8.51-3.11c-.4-.14-.4-.7,0-.85l8.51-3.11c1.54-.56,2.73-1.8,3.23-3.36l3.2-10.01c.13-.42.73-.42.86,0l3.2,10.01c.5,1.56,1.69,2.8,3.23,3.36Z"/>
+  </defs>
+  <path d="M64 49L38 39L18 74L64 117L110 74L90 39Z" fill="#2a1748"/>
+  <path d="M44 45L64 51L84 45V86H44Z" fill="url(#fur)"/>
+  <use href="#half"/>
+  <use href="#half" transform="translate(128) scale(-1 1)"/>
+  <path d="M52 82Q64 90 76 82L64 107Z" fill="#fff1d8"/>
+  <path d="M57 81Q64 78 71 81Q72 84 65 88Q64 89 63 88Q56 84 57 81" fill="#30183f"/>
+  <path d="M64 5C59 25 56 29 39 35C56 40 59 46 64 65C69 46 72 40 89 35C72 29 69 25 64 5Z" fill="url(#gold)" stroke="#301c50" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M64 5V35L39 35Q59 30 64 5" fill="#fff6c1"/>
+  <path d="M64 35H89Q69 40 64 65Z" fill="#ffb24d"/>
+  <path d="M64 22Q66 32 75 35Q66 38 64 48Q62 38 53 35Q62 32 64 22" fill="#fffdf0"/>
+  <path d="M64 104L72 114L64 124L56 114Z" fill="url(#gold)" stroke="#2a1748" stroke-width="3"/>
 </svg>
