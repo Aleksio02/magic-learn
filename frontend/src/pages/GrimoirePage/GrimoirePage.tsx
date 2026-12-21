@@ -114,7 +114,7 @@ function Book({ initial }: { initial: Lesson[] }) {
                 <button
                   key={item.id}
                   title={item.title}
-                  aria-label={item.title}
+                  aria-label={(numbers[i] ?? i + 1) + ' · ' + item.title}
                   aria-current={index === i ? 'page' : undefined}
                   onClick={() => select(i)}
                 >

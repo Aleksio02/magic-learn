@@ -90,7 +90,8 @@ export function Radar({
       {sector.sites.map(([x, y], i) => (
         <g
           role="button"
-          aria-label={`Разведать площадку ${i}`}
+          aria-label={`Разведать площадку ${i}, координаты X ${x}, Y ${y}`}
+          aria-pressed={choice === i}
           tabIndex={0}
           key={i}
           className={styles.site}

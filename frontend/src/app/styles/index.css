@@ -54,3 +54,36 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+/* Режимы доступности действуют также внутри модальных окон. */
+html[data-focus='true'] :focus-visible {
+  outline: 4px solid #ffdc72 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #241329 !important;
+}
+html[data-contrast='true'] {
+  --text-secondary: #eee7ff;
+  --gold-light: #ffe39c;
+}
+html[data-contrast='true'] :is(main, dialog) {
+  --muted: #f6eeff;
+}
+html[data-contrast='true']
+  :is(main, dialog)
+  :is(p, small, label, li, h1, h2, h3, button, a, strong) {
+  filter: contrast(1.35);
+}
+html[data-contrast='true'] :is(main, dialog) :is(button, a, input, textarea, select) {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+html[data-contrast='true']
+  :is(main, dialog)
+  :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid #ffdc72;
+}
+html[data-economy='true']
+  [aria-hidden='true']:not([data-mascot])
+  :is(use, svg, i, span, path, circle, ellipse, g) {
+  animation: none !important;
+}

@@ -54,7 +54,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 .lesson h1 {
   font:
@@ -68,7 +68,7 @@
 }
 .lesson h2,
 .console h2 {
-  font-size: 16px;
+  font-size: 1rem;
 }
 .lesson h2 {
   margin-top: 24px;
@@ -107,7 +107,7 @@
   color: #ede2ff;
 }
 .tab {
-  font: 600 16px monospace;
+  font: 600 1rem monospace;
   background: #251f3d;
 }
 .tab span,
@@ -121,7 +121,7 @@
 }
 .source textarea,
 .numbers {
-  font: 16px/1.7 var(--code-font);
+  font: 1rem/1.7 var(--code-font);
   padding-top: 18px;
 }
 .numbers {
@@ -154,7 +154,7 @@
   padding-top: 26px;
 }
 .actions button {
-  font: 700 15px system-ui;
+  font: 700 0.9375rem system-ui;
   color: var(--action-text);
   background: var(--action-fill);
   border: 1px solid #ffdc93;
@@ -178,7 +178,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: #d9cbe8;
-  font: 15px/1.5 var(--code-font);
+  font: 0.9375rem/1.5 var(--code-font);
   max-height: 250px;
   overflow: auto;
 }
@@ -228,7 +228,7 @@
 }
 
 .actions .showResult {
-  font-size: 13px;
+  font-size: 0.8125rem;
   padding: 9px;
   color: var(--gold-light);
 }
@@ -250,7 +250,7 @@
   }
   .header {
     margin-bottom: 12px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .lesson {
     padding: 14px 16px;
@@ -259,7 +259,7 @@
     float: right;
     width: 30px;
     height: 30px;
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .lesson h1 {
     margin-top: 2px;
@@ -274,7 +274,7 @@
     gap: 8px;
   }
   .actions button {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .console {
     scroll-margin: 12px;
@@ -285,7 +285,7 @@
   color: #ffdc9b;
   background: #382953;
   padding: 10px 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -304,7 +304,7 @@
   }
   .lesson h1 {
     margin: 10px 0;
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .lesson h2,
   .lesson details {
@@ -336,7 +336,7 @@
 }
 @media (max-width: 380px) {
   .header {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .header a,
   .header span {

@@ -5,17 +5,17 @@
   padding: clamp(16px, 2vw, 24px);
   margin: 16px 0;
   color: #f5ecff;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.45;
   text-align: left;
 }
-.plan h3 {
+.plan .title {
   color: #ffda92;
-  font-size: 19px;
+  font-size: 1.1875rem;
   margin: 0 0 12px;
 }
 .plan p {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #ded3f4;
   margin: 8px 0;
 }
@@ -26,7 +26,7 @@
   margin-bottom: 14px;
 }
 .metrics span {
-  font-size: 13px;
+  font-size: 0.8125rem;
   border: 1px solid #65518a;
   border-radius: 12px;
   padding: 6px 10px;
@@ -58,14 +58,14 @@
   padding: 8px 0;
 }
 .schedule time {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #dfc5ff;
 }
 .plan summary {
   padding: 10px 0 0;
   cursor: pointer;
   color: #d0bdea;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .plan a:hover {
   text-decoration: underline;

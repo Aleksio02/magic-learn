@@ -67,7 +67,7 @@
   line-height: 1.35;
 }
 .label {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -76,12 +76,12 @@
 .message strong {
   display: block;
   font:
-    bold 24px/1.1 Georgia,
+    bold 1.5rem/1.1 Georgia,
     serif;
   margin: 6px 0;
 }
 .message p {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #e4dcff;
 }
 .lumi {
@@ -177,7 +177,7 @@
   height: 34px;
   border-radius: 50%;
   color: #dfd3ff;
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .close:hover {
   background: #ffffff18;
@@ -206,7 +206,7 @@
   color: #f6e5ff;
   border-radius: 12px;
   padding: 4px 12px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 @keyframes arrive {
   from {
@@ -289,13 +289,13 @@
     width: clamp(40px, 14vw, 62px);
   }
   .message strong {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .message p {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .label {
-    font-size: 9px;
+    font-size: 0.5625rem;
     letter-spacing: 0.08em;
   }
   .close {

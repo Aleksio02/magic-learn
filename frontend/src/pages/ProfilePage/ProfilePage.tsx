@@ -204,6 +204,10 @@ function Profile({ data }: { data: ProfileView }) {
             <Icon name="book" />
             <span>Гримуар</span>
           </Link>
+          <Link to="/settings" state={{ from: 'profile' }}>
+            <Icon name="settings" />
+            <span>Настройки</span>
+          </Link>
         </nav>
         <header data-tour="identity" className={styles.hero}>
           <div className={styles.sky} aria-hidden="true">

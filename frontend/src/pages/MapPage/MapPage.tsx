@@ -1,8 +1,9 @@
+import { usePreferences } from '../../bindings/preferences'
 import { useClient, useSession } from '../../bindings/learning'
 import { Resource } from '../../features/learning/Resource'
 import type { Dashboard } from '../../services/contracts/learning'
 import { Mascot } from '../../shared/ui/Mascot/Mascot'
-import { motionEnabled, saveMotion } from '../../services/preferences'
+import { saveMotion } from '../../services/preferences'
 import { useMapMusic } from './music/useMapMusic'
 import { themes } from './music/score'
 import { MissionCard } from './MissionCard'
@@ -50,7 +51,7 @@ function MapScene({ learning }: { learning: Dashboard }) {
   const [destination, setDestination] = useState<number | null>(null)
   const page = useRef<HTMLElement>(null)
   const [section, setSection] = useState<Section | null>(null)
-  const [motion, setMotion] = useState(() => motionEnabled())
+  const { motion, economy } = usePreferences()
   const { viewport, recenter } = useMapPan(currentLevel, reward, motion)
   useEffect(() => {
     client.acknowledgeReward(reward)
@@ -123,6 +124,7 @@ function MapScene({ learning }: { learning: Dashboard }) {
       data-motion={motion}
       aria-label="Карта уровней"
     >
+      <h1 className={styles.pageTitle}>Карта уровней</h1>
       <IslandPalette />
       <aside data-tour="rail" className={styles.rail}>
         <img src="/logo.svg" alt="Magic Learn" />
@@ -161,7 +163,7 @@ function MapScene({ learning }: { learning: Dashboard }) {
       </aside>
       <section className={styles.world}>
         <MapAtmosphere region={region} />
-        <Weather region={region} enabled={animate && !destination} />
+        <Weather region={region} enabled={animate && !destination && !economy} />
         <header className={styles.header}>
           <div className={styles.guide}>
             <Mascot
@@ -286,10 +288,7 @@ function MapScene({ learning }: { learning: Dashboard }) {
           motion={motion}
           onMusicVolume={adjustVolume}
           close={() => setSection(null)}
-          onMotion={(enabled) => {
-            setMotion(enabled)
-            saveMotion(enabled)
-          }}
+          onMotion={saveMotion}
         />
       )}
     </main>

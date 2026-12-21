@@ -1,3 +1,5 @@
+import { MascotBehavior } from './behavior'
+import { useContext } from 'react'
 import { memo, useEffect, useId, useRef, useState } from 'react'
 import { Body, Tail, Wave } from './Body'
 import { Face, Palette, type MascotState } from './Face'
@@ -18,6 +20,7 @@ export const Mascot = memo(function Mascot({
   pointing = false,
   motion = true,
 }: Props) {
+  const { follow: track, greetings } = useContext(MascotBehavior)
   const id = useId()
   const ref = useRef<SVGSVGElement>(null)
   const [greeting, setGreeting] = useState(false)
@@ -32,7 +35,7 @@ export const Mascot = memo(function Mascot({
 
   useEffect(() => {
     const svg = ref.current
-    if (!svg || !motion || pose !== 'idle') return
+    if (!svg || !motion || !track || pose !== 'idle') return
     const element = svg
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0,
@@ -71,7 +74,7 @@ export const Mascot = memo(function Mascot({
       document.removeEventListener('pointerleave', reset)
       reduce.removeEventListener('change', reset)
     }
-  }, [pose, motion])
+  }, [pose, motion, track])
 
   const art = (
     <svg
@@ -141,7 +144,7 @@ export const Mascot = memo(function Mascot({
       </g>
     </svg>
   )
-  return interactive ? (
+  return interactive && greetings ? (
     <button
       className={`${styles.pet} ${className ?? ''}`}
       type="button"

@@ -47,7 +47,7 @@ export function AuthMusic() {
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? 'Приостановить музыку' : 'Включить музыку'}
+        aria-label={playing ? 'Свет Люми · Приостановить музыку' : 'Музыка · Включить музыку'}
         title="Свет Люми"
       >
         <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">

@@ -13,14 +13,16 @@ const reasons = {
 export function ReviewPlan({
   plan,
   missions,
+  heading: Heading = 'h2',
 }: {
+  heading?: 'h2' | 'h3'
   plan: Dashboard['plan']
   missions: Dashboard['missions']
 }) {
   const { ready, upcoming, unassessed } = plan
   return (
     <section className={styles.plan} aria-label="План повторения">
-      <h3>✦ Практика с Люми</h3>
+      <Heading className={styles.title}>✦ Практика с Люми</Heading>
       <div className={styles.metrics}>
         <span>
           Без подсказки <b>{plan.independent}</b>

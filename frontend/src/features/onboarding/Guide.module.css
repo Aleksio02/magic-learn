@@ -74,13 +74,13 @@
   gap: 14px;
 }
 .card header {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #ffd595;
   font-weight: 700;
 }
 .card header button,
 .card .example {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: #cfbee9;
 }
@@ -112,19 +112,19 @@
 .message h2 {
   color: #ffdc9b;
   line-height: 1.16;
-  font-size: 23px;
+  font-size: 1.4375rem;
   margin: 0 0 9px;
   outline: none;
 }
 .message p {
   color: #f2ecff;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.5;
   margin: 0;
 }
 .card label {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   margin-top: 18px;
 }
 .card small {
@@ -142,12 +142,12 @@
   background: #100d29;
   color: #fff3dc;
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   margin-top: 8px;
 }
 .card textarea {
   font:
-    15px/1.5 Consolas,
+    0.9375rem/1.5 Consolas,
     monospace;
   resize: vertical;
   margin-top: 15px;
@@ -155,7 +155,7 @@
 .card output {
   display: block;
   color: #ffbbbd;
-  font-size: 14px;
+  font-size: 0.875rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-height: 100px;
@@ -173,7 +173,7 @@
 }
 .card footer {
   margin-top: 20px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .card .gold,
 .card .gold:hover {
@@ -241,10 +241,10 @@
     gap: 9px;
   }
   .message h2 {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .message p {
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.4;
   }
   .fox {

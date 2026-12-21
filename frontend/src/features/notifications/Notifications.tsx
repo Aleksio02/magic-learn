@@ -1,3 +1,5 @@
+import { preferences } from '../../services/preferences'
+import { useCallback } from 'react'
 import {
   useRef,
   useEffect,
@@ -18,12 +20,19 @@ import styles from './Notifications.module.css'
 export function Notifications({ children }: { children: ReactNode }) {
   const client = useClient()
   const [queue, dispatch] = useReducer(updateQueue, emptyQueue)
-  useEffect(() => client.subscribeNotifications?.(dispatch), [client])
+  const receive = useCallback((event: LearningEvent) => {
+    const settings = preferences.getSnapshot()
+    if (event.kind === 'achievement' && !settings.achievements) return
+    if (event.kind === 'reward' && !settings.rewards) return
+    if (event.kind === 'success' && !settings.confirmations) return
+    dispatch(event)
+  }, [])
+  useEffect(() => client.subscribeNotifications?.(receive), [client, receive])
   const event = queue.pending[0]
   return (
-    <NotificationContext.Provider value={dispatch}>
+    <NotificationContext.Provider value={receive}>
       {children}
-      <div className={styles.stack} aria-label="Уведомления" role="region">
+      <div className={styles.stack} aria-label="Всплывающие уведомления" role="region">
         {event && (
           <Card
             key={event.id}

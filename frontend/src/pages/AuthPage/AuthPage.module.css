@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 720;
   letter-spacing: 0.03em;
 }
@@ -54,7 +54,7 @@
   align-items: center;
   gap: 16px;
   color: var(--gold);
-  font-size: 25px;
+  font-size: 1.5625rem;
   margin-bottom: 12px;
 }
 .ornament::before,
@@ -96,7 +96,7 @@
   margin: 22px auto 0;
   text-align: center;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .guest:hover {
   color: var(--gold);
@@ -206,7 +206,7 @@
   text-align: center;
   color: #e3d3fb;
   line-height: 1.4;
-  font-size: 14px;
+  font-size: 0.875rem;
   margin: 12px auto;
 }
 @media (max-width: 800px) {
@@ -240,7 +240,7 @@
     text-align: center;
   }
   .notice {
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin: 8px auto;
   }
   .brandSeal {
@@ -310,7 +310,7 @@
     padding-block: 14px;
   }
   .ornament {
-    font-size: 20px;
+    font-size: 1.25rem;
     margin-bottom: 6px;
   }
   .panel h1 {
@@ -335,7 +335,7 @@
     padding-block: 18px;
   }
   .ornament {
-    font-size: 16px;
+    font-size: 1rem;
     margin-bottom: 2px;
   }
   .panel h1 {
@@ -358,7 +358,7 @@
     padding-inline: clamp(16px, 5vw, 36px);
   }
   .switch a {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 @media (max-width: 800px) and (min-height: 841px) {
@@ -404,7 +404,7 @@
     padding: 16px 22px;
   }
   .panel h1 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .ornament {
     display: none;

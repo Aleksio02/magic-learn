@@ -21,7 +21,7 @@
 }
 .shell header {
   color: #f3ce95;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .shell h1 {
   font:
@@ -54,7 +54,7 @@
 }
 .stage text {
   fill: #fff0d4;
-  font: 14px monospace;
+  font: 0.875rem monospace;
   paint-order: stroke;
   stroke: #291c47;
   stroke-width: 3px;
@@ -116,14 +116,14 @@
 .book h2,
 .editor h2 {
   font:
-    600 23px Georgia,
+    600 1.4375rem Georgia,
     serif;
   margin-bottom: 12px;
 }
 .book p,
 .book details {
   margin-top: 10px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .book summary {
   cursor: pointer;
@@ -144,7 +144,7 @@
 }
 .editor small {
   float: right;
-  font: 14px monospace;
+  font: 0.875rem monospace;
 }
 .editor textarea {
   display: block;
@@ -156,7 +156,7 @@
   color: #ffe2ae;
   padding: 14px;
   font:
-    16px/1.6 Consolas,
+    1rem/1.6 Consolas,
     monospace;
   resize: vertical;
 }
@@ -207,7 +207,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 18px;
-  font: 14px system-ui;
+  font: 0.875rem system-ui;
   color: #e8d8ff;
   background: linear-gradient(90deg, #211b3cdd, #211b3c44);
 }

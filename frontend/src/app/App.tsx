@@ -1,3 +1,4 @@
+import { Appearance } from './Appearance'
 import { notificationScope } from './router/accountRoutes'
 import { Notifications } from '../features/notifications/Notifications'
 import { useLocation } from 'react-router-dom'
@@ -17,9 +18,11 @@ export function App({ client = defaultClient }: { client?: LearningClient }) {
   const { pathname } = useLocation()
   return (
     <LearningContext.Provider value={client}>
-      <Notifications key={notificationScope(pathname)}>
-        <AppRouter />
-      </Notifications>
+      <Appearance>
+        <Notifications key={notificationScope(pathname)}>
+          <AppRouter />
+        </Notifications>
+      </Appearance>
     </LearningContext.Provider>
   )
 }

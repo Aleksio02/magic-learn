@@ -132,7 +132,7 @@
   position: relative;
   padding: 14px 22px;
   color: #dfd2f3;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .guide button:not(.fox)::before {
   content: '';
@@ -150,7 +150,7 @@
 .stats strong {
   display: block;
   color: #ffda99;
-  font-size: 18px;
+  font-size: 1.125rem;
   margin-top: 3px;
 }
 .fire,
@@ -250,7 +250,7 @@
   justify-items: center;
   gap: 6px;
   color: #b1a3cd;
-  font-size: 12px;
+  font-size: 0.75rem;
   text-align: center;
 }
 .badges svg {
@@ -296,7 +296,7 @@
 .body header button {
   width: 36px;
   height: 36px;
-  font-size: 21px;
+  font-size: 1.3125rem;
   border-radius: 50%;
   background: #211b3fcd;
   border: 1px solid #79689e;
@@ -338,7 +338,7 @@
 .row span {
   margin-left: auto;
   color: #d4c2ed;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .body p {
   margin: 12px 0;
@@ -385,7 +385,7 @@
     padding: 14px;
   }
   .stats {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .footer {
     gap: 10px;
@@ -433,7 +433,7 @@
   }
   .guide button:not(.fox),
   .guide strong {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .footer {
     flex-direction: column;
@@ -462,7 +462,7 @@
   border: 1px solid #77639d;
   background: #191531cc;
   color: #b19ecf;
-  font-size: 22px;
+  font-size: 1.375rem;
   min-width: 44px;
   height: 44px;
 }
@@ -522,7 +522,7 @@
   }
   .regions {
     left: 40%;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .regions div button {
     width: 26px;
@@ -588,7 +588,7 @@
   position: absolute;
   inset: -14%;
   color: #ffe8ad;
-  font-size: 22px;
+  font-size: 1.375rem;
   text-shadow: 0 0 9px #ffaf45;
   text-align: center;
 }
@@ -670,7 +670,7 @@
     position: absolute;
     top: -25px;
     left: -20px;
-    font: 44px Georgia;
+    font: 2.75rem Georgia;
     pointer-events: none;
     color: #fff9ce;
     text-shadow:
@@ -756,7 +756,7 @@
   display: grid;
   place-items: center;
   font:
-    32px/1 Georgia,
+    2rem/1 Georgia,
     serif;
   color: #fff3cc;
   border-radius: 50%;
@@ -886,7 +886,7 @@
 @media (max-width: 390px) {
   .guide button:not(.fox),
   .guide strong {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .header {
     gap: 5px;
@@ -915,7 +915,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 4px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .mixer span {
   color: #ffd38b;
@@ -1006,11 +1006,11 @@
   }
   .guide button:not(.fox) {
     padding: 6px 11px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .guide strong,
   .stats strong {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .footer {
     margin-bottom: 10px;
@@ -1037,7 +1037,7 @@
     width: 44px;
   }
   .stats {
-    font-size: 13px;
+    font-size: 0.8125rem;
     gap: 8px;
     line-height: 1.35;
   }
@@ -1064,7 +1064,7 @@
   }
   .awards strong,
   .stats strong {
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin: 0;
   }
   .badges {
@@ -1086,7 +1086,7 @@
   .stats {
     display: flex;
     justify-content: center;
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
 @media (max-height: 500px) {
@@ -1137,7 +1137,7 @@
   }
   .awards strong,
   .stats strong {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .badges {
     margin: 0;
@@ -1151,10 +1151,10 @@
     width: 34px;
   }
   .stats {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .regions {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .regions .gate {
     height: 38px;
@@ -1203,7 +1203,7 @@
     flex: none;
   }
   .body h2 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .row {
     gap: 8px;
@@ -1214,9 +1214,18 @@
   }
   .mixer label {
     grid-template-columns: minmax(0, 1fr) auto;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .mixer input {
     min-width: 0;
   }
+}
+
+.pageTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

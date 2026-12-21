@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'playwright-report', 'test-results', 'blob-report']),
   {
     files: ['src/{pages,widgets,features,domain,services,shared}/**/*.{ts,tsx}'],
     rules: { 'no-restricted-globals': ['error', 'localStorage', 'sessionStorage', 'fetch'] },

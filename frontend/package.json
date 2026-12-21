@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -p tsconfig.e2e.json && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
-    "format": "prettier --write src tests",
-    "format:check": "prettier --check src tests",
-    "check": "npm run format:check && npm run lint && npm test && npm run build"
+    "format": "prettier --write src tests e2e playwright.config.ts",
+    "format:check": "prettier --check src tests e2e playwright.config.ts",
+    "check": "npm run format:check && npm run lint && npm test && npm run build",
+    "test:e2e": "playwright test",
+    "test:screens": "playwright test screens keyboard",
+    "test:e2e:report": "playwright show-report",
+    "check:all": "npm run check && npm run test:e2e"
   },
   "dependencies": {
     "@micropython/micropython-webassembly-pyscript": "^1.29.0-6",
@@ -20,7 +24,9 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

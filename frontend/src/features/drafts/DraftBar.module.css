@@ -8,10 +8,10 @@
   background: #211b39;
   color: #cec1ed;
   border-block: 1px solid #5b49794a;
-  font: 13px/1.35 var(--font-main);
+  font: 0.8125rem/1.35 var(--font-main);
 }
 .bar button[type='button'] {
-  font: 600 13px var(--font-main);
+  font: 600 0.8125rem var(--font-main);
   color: var(--gold-light);
   border: 0;
   background: none;
@@ -26,7 +26,7 @@
   text-decoration: underline;
 }
 p.notice[role='status'] {
-  font: 14px/1.4 var(--font-main);
+  font: 0.875rem/1.4 var(--font-main);
   padding: 10px 14px;
   border: 1px solid #8a6651;
   border-radius: 12px;

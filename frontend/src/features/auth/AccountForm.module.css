@@ -17,7 +17,7 @@
   line-height: 1.45;
   text-wrap: balance;
   color: #e3daf8;
-  font-size: 15px;
+  font-size: 0.9375rem;
   margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
@@ -26,7 +26,7 @@
 }
 .demo {
   color: #ffdaa0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   border: 1px solid #ffd28b38;
   background: #59354c44;
   padding: 7px 10px;
@@ -54,7 +54,7 @@
   position: absolute;
   left: -20%;
   top: 16%;
-  font-size: 19px;
+  font-size: 1.1875rem;
   color: #ffe0ac;
   animation: glow 2s infinite alternate;
 }
@@ -68,7 +68,7 @@
   animation: trace 0.7s ease-out both;
 }
 .body .code {
-  font: 700 23px var(--code-font);
+  font: 700 1.4375rem var(--code-font);
   letter-spacing: 0.42em;
   padding: 8px 0 8px 0.42em;
   background-image: none;
@@ -89,7 +89,7 @@
 }
 .links button,
 .back {
-  font: 600 14px var(--font-main);
+  font: 600 0.875rem var(--font-main);
   min-height: 38px;
   color: var(--gold);
 }
@@ -155,7 +155,7 @@
   .note,
   .demo {
     margin-bottom: 9px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .back {
     margin-top: 3px;
@@ -165,7 +165,7 @@
   }
   .links button,
   .back {
-    font-size: 13px;
+    font-size: 0.8125rem;
     min-height: 34px;
   }
 }

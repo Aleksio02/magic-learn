@@ -25,7 +25,7 @@
 .shell header,
 .bar span {
   color: #ffd697;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .shell h1 {
   font:
@@ -60,7 +60,7 @@
 .bar,
 .readout {
   padding: 12px 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
   background: #1f1933c9;
 }
 .bar select {
@@ -79,7 +79,7 @@
 }
 .radar text {
   fill: #c9bddc;
-  font: 13px monospace;
+  font: 0.8125rem monospace;
 }
 .radar .value,
 .site text {
@@ -109,13 +109,13 @@
 }
 .shell h2 {
   font:
-    600 23px Georgia,
+    600 1.4375rem Georgia,
     serif;
 }
 .brief p,
 .brief details {
   margin-top: 12px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .brief summary {
   cursor: pointer;
@@ -126,13 +126,13 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font:
-    14px/1.5 Consolas,
+    0.875rem/1.5 Consolas,
     monospace;
 }
 .editor small {
   float: right;
   color: #f1cc94;
-  font: 14px monospace;
+  font: 0.875rem monospace;
 }
 .editor textarea {
   margin: 12px 0;
@@ -145,7 +145,7 @@
   color: #ffe3b2;
   padding: 14px;
   font:
-    15px/1.5 Consolas,
+    0.9375rem/1.5 Consolas,
     monospace;
 }
 .actions {
@@ -210,7 +210,7 @@
     padding: 12px;
   }
   .editor textarea {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 
@@ -218,7 +218,7 @@
   color: #ffdc9b;
   background: #382953;
   padding: 10px 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -242,7 +242,7 @@
   .brief p,
   .lead {
     line-height: 1.4;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .bar,
   .readout {
@@ -280,7 +280,7 @@
     max-width: 100%;
   }
   .editor textarea {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .actions button {
     min-height: 44px;
@@ -330,10 +330,10 @@
     min-height: 180px;
   }
   .shell h2 {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .brief p {
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.35;
   }
 }

@@ -86,7 +86,7 @@
 .card p {
   color: #e2d9fa;
   line-height: 1.55;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .card dl {
   display: grid;
@@ -100,7 +100,7 @@
 }
 .card dt {
   color: #c3afd9;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .card dd {
   margin-top: 5px;
@@ -159,11 +159,11 @@
     padding: 9px 0;
   }
   .card h2 {
-    font-size: 22px;
+    font-size: 1.375rem;
     margin-block: 6px;
   }
   .card p {
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.4;
   }
 }

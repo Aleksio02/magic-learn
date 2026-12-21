@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+test-results/
+playwright-report/
+blob-report/
+
+.env
+.env.*
+!.env.example
+
+# Локальный адрес сетевой карты
+/compose.override.yaml

@@ -18,6 +18,7 @@ const MascotPreview = import.meta.env.DEV
   ? lazy(() => import('../../pages/MascotPreview/MascotPreview'))
   : null
 const AtlasPage = lazy(() => import('../../pages/AtlasPage/AtlasPage'))
+const SettingsPage = lazy(() => import('../../pages/SettingsPage/SettingsPage'))
 const ProfilePage = lazy(() => import('../../pages/ProfilePage/ProfilePage'))
 const CoursesPage = lazy(() => import('../../pages/CoursesPage/CoursesPage'))
 const GrimoirePage = lazy(() => import('../../pages/GrimoirePage/GrimoirePage'))
@@ -29,6 +30,7 @@ const titles: Record<string, string> = {
   ...Object.fromEntries(accountRoutes.map(({ path, title }) => [path, title])),
   '/map': 'Карта уровней',
   '/atlas': 'Атлас знаний',
+  '/settings': 'Настройки',
   '/profile': 'Личный кабинет',
   '/courses': 'Выбор курса',
   '/grimoire': 'Гримуар',
@@ -49,8 +51,19 @@ export function AppRouter() {
       : 'Страница не найдена')
   if (import.meta.env.DEV) {
     const back = () => navigate('/map', { replace: true })
-    if (pathname === '/status/loading') return <LearningStatus kind="loading" />
-    if (pathname === '/status/error') return <LearningStatus kind="error" retry={back} />
+    if (pathname === '/status/loading' || pathname === '/status/error') {
+      const loading = pathname === '/status/loading'
+      return (
+        <>
+          <title>{(loading ? 'Загрузка' : 'Ошибка загрузки') + ' · Magic Learn'}</title>
+          {loading ? (
+            <LearningStatus kind="loading" />
+          ) : (
+            <LearningStatus kind="error" retry={back} />
+          )}
+        </>
+      )
+    }
   }
   return (
     <RouteBoundary key={pathname === '/register' ? '/login' : pathname}>
@@ -71,6 +84,7 @@ export function AppRouter() {
                   ))}
                   <Route path="/grimoire" element={<GrimoirePage />} />
                   <Route path="/courses" element={<CoursesPage />} />
+                  <Route path="/settings" element={<SettingsPage />} />
                   <Route path="/profile" element={<ProfilePage />} />
                   <Route path="/atlas" element={<AtlasPage />} />
                   <Route path="/map" element={<MapPage />} />

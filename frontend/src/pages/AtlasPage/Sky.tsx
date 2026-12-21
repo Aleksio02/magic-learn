@@ -77,7 +77,6 @@ export function Sky({ skills, selected, stats, matches, pick, list }: Props) {
         type="button"
         aria-pressed={selected === skill.id}
         className={styles.node}
-        aria-label={skill.title}
         data-dim={!match}
         disabled={!match}
         title={skill.title + ' · ' + statuses[status]}
@@ -201,7 +200,7 @@ export function Sky({ skills, selected, stats, matches, pick, list }: Props) {
         <button aria-label="Уменьшить" disabled={zoom <= 1} onClick={() => scale(zoom - 0.25)}>
           −
         </button>
-        <button aria-label="Сбросить масштаб" onClick={() => scale(1)}>
+        <button aria-label={zoom * 100 + '% · Сбросить масштаб'} onClick={() => scale(1)}>
           {zoom * 100}%
         </button>
         <button aria-label="Увеличить" disabled={zoom >= 2} onClick={() => scale(zoom + 0.25)}>

@@ -106,3 +106,8 @@
   visibility: hidden;
   transition: visibility 0s 340ms;
 }
+
+:global(html[data-economy='true']) .sky * {
+  animation: none !important;
+  transition: none !important;
+}

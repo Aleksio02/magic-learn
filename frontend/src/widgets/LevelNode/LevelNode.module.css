@@ -2,6 +2,11 @@
   --edge: #897aaf;
   --core: #302643;
   position: relative;
+}
+/* Область нажатия остаётся на месте, пока остров парит. */
+.floating {
+  position: absolute;
+  inset: 0;
   animation: hoverIsland 6s ease-in-out infinite;
 }
 .completed {
@@ -98,7 +103,7 @@
   width: 48px;
   text-align: center;
   font:
-    40px Georgia,
+    2.5rem Georgia,
     serif;
   color: #ffda8b;
   text-shadow:
@@ -115,10 +120,10 @@
   filter: brightness(1.24);
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion='true'] .wrapper {
+  [data-motion='true'] .floating {
     transition: translate 280ms ease;
   }
-  [data-motion='true'] .wrapper:has(.target:is(:hover, :focus-visible)) {
+  [data-motion='true'] .target:is(:hover, :focus-visible) .floating {
     translate: 0 -7px;
   }
 }
@@ -138,7 +143,7 @@
     inset 0 0 0 3px #ffffff12,
     0 5px 16px #160c3255;
   font:
-    bold 28px Georgia,
+    bold 1.75rem Georgia,
     serif;
 }
 .medallion::before {
@@ -163,7 +168,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  font: bold 18px system-ui;
+  font: bold 1.125rem system-ui;
   background: var(--edge);
   color: var(--core);
 }
@@ -193,7 +198,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wrapper,
+  .floating,
   .current::before,
   .current .medallion {
     animation: none;
@@ -207,7 +212,7 @@
   left: 16%;
   top: 42%;
   color: #bcffdf;
-  font: 20px Georgia;
+  font: 1.25rem Georgia;
   text-shadow: 0 0 8px #61ffcf;
 }
 .bloom::before,
@@ -216,14 +221,14 @@
   position: absolute;
   left: min(15vh, var(--spacing) * 0.52, 124px);
   top: -18px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .bloom::after {
   top: 18px;
   left: min(17vh, var(--spacing) * 0.56, 144px);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
-.completed .target::after {
+.completed .floating::after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -252,7 +257,7 @@
   }
   .wrapper .medallion {
     width: clamp(44px, 22cqh, 60px);
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .current .medallion {
     width: clamp(48px, 24cqh, 68px);
@@ -260,7 +265,7 @@
   .badge {
     width: 21px;
     height: 21px;
-    font-size: 14px;
+    font-size: 0.875rem;
     bottom: -9px;
   }
 }

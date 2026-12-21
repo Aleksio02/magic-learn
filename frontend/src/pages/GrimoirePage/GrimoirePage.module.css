@@ -22,7 +22,8 @@
     transform 0.2s;
 }
 .library :focus-visible {
-  outline: 3px solid #df9235;
+  outline: 3px solid #ffcf77;
+  box-shadow: 0 0 0 4px #39204c;
   outline-offset: 3px;
 }
 .library :disabled {
@@ -143,7 +144,7 @@
 }
 .theory h3 {
   font:
-    bold 20px Georgia,
+    bold 1.25rem Georgia,
     serif;
 }
 .theory img {
@@ -166,7 +167,7 @@
   position: absolute;
   right: 6%;
   top: -4px;
-  font-size: 24px;
+  font-size: 1.5rem;
   background: #823455;
   color: #ffd890;
   width: 38px;
@@ -212,7 +213,7 @@
   border-bottom: 1px solid #4d406e;
 }
 .editor header button {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #d3bee8;
 }
 .editor textarea {
@@ -223,7 +224,7 @@
   padding: 12px 0;
   resize: vertical;
   font:
-    15px/1.55 Consolas,
+    0.9375rem/1.55 Consolas,
     monospace;
   color: #f8eaff;
   background: transparent;
@@ -242,7 +243,7 @@
 }
 .practice pre {
   font:
-    14px/1.5 Consolas,
+    0.875rem/1.5 Consolas,
     monospace;
   padding: 11px 14px;
   background: #8e523318;
@@ -269,7 +270,7 @@
   border: 1px solid #e8ba74;
   border-radius: 0 12px 12px 0;
   font:
-    bold 16px Georgia,
+    bold 1rem Georgia,
     serif;
   box-shadow: inset 4px 0 10px #1f122d55;
 }
@@ -287,10 +288,10 @@
 .navigation {
   gap: 24px;
   padding: 6px 13px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .navigation button {
-  font-size: 24px;
+  font-size: 1.5rem;
   padding: 0 8px;
 }
 .lock {
@@ -331,7 +332,7 @@
   color: #ffdb9c;
 }
 .contents header button {
-  font-size: 26px;
+  font-size: 1.625rem;
 }
 .contents input {
   background: #17112d;
@@ -375,7 +376,7 @@
 .ambience span {
   position: absolute;
   color: #ffd079;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .ambience i {
   position: absolute;
@@ -488,7 +489,7 @@
     display: none;
   }
   .toolbar h1 {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .fox {
     width: 8vw;
@@ -498,7 +499,7 @@
 @media (max-width: 800px) {
   .toolbar {
     grid-template-columns: auto 1fr;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .toolbar h1 {
     grid-column: 1/-1;
@@ -529,7 +530,7 @@
     width: 12%;
     height: 100%;
     border-radius: 9px 9px 0 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .practice,
   .lock,
@@ -545,7 +546,7 @@
     right: 4%;
   }
   .editor textarea {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .navigation {
     gap: 12px;
@@ -575,7 +576,7 @@
     gap: 8px;
   }
   .editor textarea {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .tabs {
     overflow-x: auto;
@@ -597,7 +598,7 @@
     height: clamp(74px, 13dvh, 100px);
   }
   .toolbar h1 {
-    font-size: 27px;
+    font-size: 1.6875rem;
   }
   .toolbar a,
   .toolbar button {
@@ -611,7 +612,7 @@
     background-attachment: scroll;
   }
   .editor textarea {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .spread {
     overflow-wrap: anywhere;
@@ -639,10 +640,10 @@
     gap: 8px;
   }
   .toolbar h1 {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
   .spread {
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.4;
   }
   .theory,

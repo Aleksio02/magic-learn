@@ -42,7 +42,7 @@ export function DraftBar({ draft, busy }: Props) {
           type="button"
           onClick={download}
           title="Скачать код Python"
-          aria-label="Скачать код Python"
+          aria-label="Скачать код Python · ↓ .py"
         >
           ↓ .py
         </button>

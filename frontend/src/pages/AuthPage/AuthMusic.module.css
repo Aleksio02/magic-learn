@@ -15,7 +15,7 @@
   padding: 0 18px;
   min-height: 44px;
   font:
-    600 14px system-ui,
+    600 0.875rem system-ui,
     sans-serif;
   box-shadow:
     inset 0 0 0 3px #241b39,
@@ -33,7 +33,7 @@
   width: 200px;
   background: #231a40;
   padding: 10px;
-  font: 14px system-ui;
+  font: 0.875rem system-ui;
   border-radius: 12px;
 }
 @media (max-width: 480px) {

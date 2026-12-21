@@ -52,28 +52,30 @@ export const LevelNode = memo(function LevelNode({
         aria-label={`Уровень ${level}, ${labels[status]}`}
         onClick={() => onEnter(level)}
       >
-        <span className={styles.island} aria-hidden="true">
-          {nearby && <IslandArt image={image} region={region} />}
-          {status === 'completed' && <span className={styles.bloom}>✦</span>}
-        </span>
-        <span className={styles.medallion}>
-          {level}
-          <span className={styles.badge} aria-hidden="true">
-            {status === 'locked' ? (
-              <svg viewBox="0 0 20 20" width="17">
-                <path
-                  d="M6 9V6a4 4 0 1 1 8 0v3"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <rect x="3" y="8" width="14" height="10" rx="3" fill="currentColor" />
-              </svg>
-            ) : status === 'completed' ? (
-              '✓'
-            ) : (
-              '✦'
-            )}
+        <span className={styles.floating}>
+          <span className={styles.island} aria-hidden="true">
+            {nearby && <IslandArt image={image} region={region} />}
+            {status === 'completed' && <span className={styles.bloom}>✦</span>}
+          </span>
+          <span className={styles.medallion}>
+            {level}
+            <span className={styles.badge} aria-hidden="true">
+              {status === 'locked' ? (
+                <svg viewBox="0 0 20 20" width="17">
+                  <path
+                    d="M6 9V6a4 4 0 1 1 8 0v3"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <rect x="3" y="8" width="14" height="10" rx="3" fill="currentColor" />
+                </svg>
+              ) : status === 'completed' ? (
+                '✓'
+              ) : (
+                '✦'
+              )}
+            </span>
           </span>
         </span>
       </button>

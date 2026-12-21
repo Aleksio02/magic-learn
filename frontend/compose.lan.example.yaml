@@ -1,0 +1,5 @@
+# Скопируйте в compose.override.yaml и укажите IPv4 своего Wi-Fi.
+services:
+  frontend:
+    ports:
+      - "192.168.1.100:${FRONTEND_PORT:-8080}:5173"

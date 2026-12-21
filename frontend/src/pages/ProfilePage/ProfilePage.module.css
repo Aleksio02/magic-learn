@@ -36,7 +36,7 @@
   border: 1px solid #8065ac;
   border-radius: 14px;
   color: #f3e5ff;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .page nav svg {
   width: 20px;
@@ -104,7 +104,7 @@
     8em 3em 0 #ffc175,
     3em -2em 0 #fff;
   color: #ffe294;
-  font-size: 24px;
+  font-size: 1.5rem;
   rotate: 12deg;
   border-color: #ffc4893d;
 }
@@ -135,7 +135,7 @@
   left: 50%;
   translate: -50%;
   color: var(--gold);
-  font-size: 32px;
+  font-size: 2rem;
   text-shadow: 0 1px 5px #592954;
 }
 .identity {
@@ -147,7 +147,7 @@
   letter-spacing: 0.14em;
   color: var(--gold);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .identity h1 {
   font:
@@ -167,7 +167,7 @@
 .panel h2,
 .editor h2 {
   font:
-    bold 24px Georgia,
+    bold 1.5rem Georgia,
     serif;
 }
 .panel h2,
@@ -177,7 +177,7 @@
 }
 .panel h2 span,
 .counter b {
-  font: 600 15px var(--font-main);
+  font: 600 0.9375rem var(--font-main);
   color: var(--gold);
 }
 .panel h2 .crystals {
@@ -186,7 +186,7 @@
 .panel p,
 .page footer,
 .awards small {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--soft);
   line-height: 1.5;
 }
@@ -197,7 +197,7 @@
   width: 48px;
 }
 .course h3 {
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 .panel progress {
   display: block;
@@ -222,7 +222,7 @@
   background: var(--action-fill);
   color: #41213b;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 1rem;
   text-align: center;
   padding: 13px;
   border-radius: 14px;
@@ -241,18 +241,18 @@
   display: grid;
   gap: 12px;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .days b {
   background: #403365;
   border: 1px solid #65518c;
   padding: 14px 0;
-  font-size: 17px;
+  font-size: 1.0625rem;
   border-radius: 15px;
 }
 .days li::after {
   content: '✦';
-  font-size: 21px;
+  font-size: 1.3125rem;
   color: #65518c;
 }
 .days [aria-current] b {
@@ -276,7 +276,7 @@
   display: grid;
   justify-items: center;
   gap: 5px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .awards div {
   display: grid;
@@ -313,7 +313,7 @@
 }
 .editor button {
   color: inherit;
-  font-size: 16px;
+  font-size: 1rem;
 }
 .editor input[name='name'] {
   margin-top: 8px;
@@ -397,7 +397,7 @@
     max-width: none;
   }
   .identity small {
-    font-size: 10px;
+    font-size: 0.625rem;
   }
   .portrait {
     width: 24%;
@@ -407,7 +407,7 @@
   }
   .page nav a,
   .identity button {
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 9px;
     gap: 4px;
   }
@@ -415,14 +415,14 @@
     padding: 18px 14px;
   }
   .panel h2 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .days {
     gap: 4px;
   }
   .awards li,
   .awards small {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 }
 
@@ -451,7 +451,7 @@
     gap: 8px;
   }
   .page nav a {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .panel h2 {
     flex-wrap: wrap;
@@ -472,7 +472,7 @@
   overflow-wrap: anywhere;
 }
 .goal {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #d4c2ed;
   line-height: 1.35;
 }
@@ -490,7 +490,7 @@
   min-height: 40px;
   padding: 6px;
   border-radius: 13px;
-  font: 600 15px var(--font-main);
+  font: 600 0.9375rem var(--font-main);
   color: #dacdf1;
   transition:
     background-color 0.2s,
@@ -535,7 +535,7 @@
     gap: 4px;
   }
   .panel h2 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
 }
 @media (max-height: 810px), (max-width: 700px) {
@@ -555,7 +555,7 @@
   }
   .identity p {
     margin-bottom: 8px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .panel {
     padding-block: 16px;
@@ -588,7 +588,7 @@
     justify-content: center;
     padding: 8px 4px;
     gap: 5px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     min-height: 38px;
   }
   .columns {
@@ -602,7 +602,7 @@
     width: clamp(64px, 21vw, 100px);
   }
   .identity small {
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 0.08em;
   }
   .identity h1 {
@@ -618,7 +618,7 @@
   .page footer {
     justify-content: center;
     text-align: center;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .awards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -627,7 +627,7 @@
     flex-wrap: wrap;
   }
   .course h3 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .editor {
     padding: 16px;
@@ -642,7 +642,7 @@
     padding-block: 12px;
   }
   .identity h1 {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
   .identity p {
     margin-bottom: 4px;
@@ -682,7 +682,7 @@
   .page nav a:first-child {
     flex: 1;
     padding-inline: 3px;
-    font-size: 12px;
+    font-size: 0.75rem;
     min-height: 40px;
   }
   .page nav a:has(svg) {
@@ -699,20 +699,20 @@
     padding-block: 10px;
   }
   .identity small {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .identity h1 {
-    font-size: 22px;
+    font-size: 1.375rem;
     margin-block: 1px;
   }
   .panel {
     padding: 10px 12px;
   }
   .panel h2 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .panel h2 span {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .course {
     margin-block: 6px;
@@ -722,7 +722,7 @@
     width: 36px;
   }
   .course p {
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.28;
   }
   .page footer {
@@ -753,7 +753,7 @@
     margin: 0;
     justify-content: center;
     gap: 4px;
-    font-size: 12px;
+    font-size: 0.75rem;
     padding: 6px 2px;
     min-height: 34px;
   }
@@ -777,13 +777,13 @@
     max-width: none;
   }
   .identity small {
-    font-size: 9px;
+    font-size: 0.5625rem;
   }
   .portrait {
     width: 28%;
   }
   .identity button {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .sections {
     grid-column: 2;
@@ -791,7 +791,7 @@
     align-self: end;
   }
   .sections button {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .layout > .columns,
   .layout > section {
@@ -807,13 +807,13 @@
     grid-row: 3;
     justify-content: center;
     text-align: center;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .layout .panel {
     padding: 10px 14px;
   }
   .layout .panel h2 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 }
 

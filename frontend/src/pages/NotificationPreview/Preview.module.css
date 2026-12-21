@@ -7,7 +7,7 @@
 }
 .buttons button {
   font: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #fff4db;
   background: #271b50;
   border: 1px solid #aa85de;

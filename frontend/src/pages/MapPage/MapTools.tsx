@@ -63,7 +63,7 @@ export function MapTools({
         </header>
         {section === 'chart' && (
           <>
-            <ReviewPlan plan={plan} missions={missions} />
+            <ReviewPlan heading="h3" plan={plan} missions={missions} />
             <p>
               Пройдено {completed} из {total} уровней
             </p>
@@ -109,6 +109,9 @@ export function MapTools({
         )}
         {section === 'settings' && (
           <>
+            <button className={styles.replay} onClick={() => navigate('/settings')}>
+              ✦ Все настройки →
+            </button>
             <AudioSettings onMusicVolume={onMusicVolume} />
             <label className={styles.row}>
               <input
